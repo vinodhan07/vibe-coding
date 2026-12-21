@@ -1,0 +1,668 @@
+/*
+ * Move Planner design system. Bright and confident: cool white, deep navy
+ * ink, ultramarine for actions, and a set of clear colours (emerald, coral,
+ * sunflower, violet, sky) for the journey. No browns or beiges. Scoped under .dl.
+ */
+
+.dl,
+.dl .dl-light {
+  --dl-bg: #f2f4fa;
+  --dl-surface: #ffffff;
+  --dl-surface-2: #f7f8fc;
+  --dl-ink: #0e1530;
+  --dl-ink-2: #4a5272;
+  --dl-ink-3: #8a91ab;
+  --dl-line: #e4e7f1;
+  --dl-rail: #0e1530;
+  --dl-rail-2: #1c2547;
+  --dl-primary: #3451e8;
+  --dl-primary-2: #2238c2;
+  --dl-primary-soft: #e8ecff;
+  --dl-ai: linear-gradient(135deg, #3451e8 0%, #7c5cff 60%, #c55cf5 100%);
+  --dl-coral: #e5486a;
+  --dl-coral-soft: #ffe8ee;
+  --dl-mint: #0e9f6e;
+  --dl-mint-soft: #e0f6ec;
+  --dl-amber: #d48a00;
+  --dl-amber-soft: #fff3d1;
+  --dl-sky: #1d8fe1;
+  --dl-sky-soft: #e3f1ff;
+  --dl-gold: #ffc53d;
+  --p-sky: #e3f0ff;
+  --p-peach: #ffe9ef;
+  --p-lavender: #eeeaff;
+  --p-sage: #ddf5ea;
+  --p-sand: #fff4d4;
+  --p-rose: #ffe6f0;
+  --p-mist: #edf1f8;
+  --dl-radius: 22px;
+  --dl-shadow: 0 1px 2px rgba(14, 21, 48, 0.04), 0 16px 36px -22px rgba(14, 21, 48, 0.22);
+  --dl-solid: #0e1530; /* navy pills that carry white text */
+  --dl-slate: #3a4370;
+  --dl-track: #eef0f6; /* empty part of a bar or ring */
+  --dl-line-2: #cfd5e6;
+  --dl-raised: #ffffff; /* the moving pill in a switch */
+  --dl-hover-line: #d9def0;
+  --dl-on-tone: #ffffff; /* text sitting on a bright tone */
+  --dl-thirsty: #fff6ee;
+  --dl-plate: #ffffff;
+  --dl-glow: rgba(255, 255, 255, 0.35);
+  --dl-veil: rgba(255, 255, 255, 0.5);
+  --dl-tile-track: rgba(255, 255, 255, 0.8);
+  --dl-dawn: #e2f0f8;
+  --dl-hill: #cfe8d4;
+  --dl-glass: #eef7ff;
+  --dl-step-low: #d7efe4;
+  --dl-tone-blue: #3451e8;
+  --dl-tone-violet: #7c5cff;
+  --dl-tone-coral: #e5486a;
+  --dl-tone-green: #0e9f6e;
+  --dl-tone-sky: #1d8fe1;
+  --dl-tone-sun: #d48a00;
+  --dl-tone-pink: #e0559b;
+  --dl-tone-ink: #0e1530;
+  --dl-soft-blue: #e8ecff;
+  --dl-soft-violet: #efeaff;
+  --dl-soft-coral: #ffe8ee;
+  --dl-soft-green: #e0f6ec;
+  --dl-soft-sky: #e3f1ff;
+  --dl-soft-sun: #fff3d1;
+  --dl-soft-pink: #ffe6f3;
+  --dl-soft-ink: #edf1f8;
+}
+
+.dl {
+  font-family: var(--font-dl), system-ui, sans-serif;
+  color: var(--dl-ink);
+  background: var(--dl-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+/* Dark theme: <body data-theme="dark">, set by components/planner/theme.ts. */
+.dl[data-theme="dark"] {
+  color-scheme: dark;
+  --dl-bg: #0b0f1e;
+  --dl-surface: #141a2e;
+  --dl-surface-2: #1b2239;
+  --dl-ink: #eef1fb;
+  --dl-ink-2: #b4bcd8;
+  --dl-ink-3: #8790b0;
+  --dl-line: #262f4b;
+  --dl-rail: #141a2e;
+  --dl-rail-2: #262f4b;
+  --dl-primary: #5f78ff;
+  --dl-primary-2: #8a9dff;
+  --dl-primary-soft: #222c58;
+  --dl-coral: #ff7390;
+  --dl-coral-soft: #3a1f30;
+  --dl-mint: #22b883;
+  --dl-mint-soft: #14352f;
+  --dl-amber: #f0ae35;
+  --dl-amber-soft: #392d18;
+  --dl-sky: #4aaef5;
+  --dl-sky-soft: #15304c;
+  --p-sky: #15304c;
+  --p-peach: #3a1f30;
+  --p-lavender: #2a2453;
+  --p-sage: #14352f;
+  --p-sand: #392d18;
+  --p-rose: #3a1f38;
+  --p-mist: #1b2239;
+  --dl-solid: #4560f0;
+  --dl-slate: #aab4d8;
+  --dl-track: #262f4b;
+  --dl-line-2: #3a4568;
+  --dl-raised: #303b60;
+  --dl-hover-line: #37426a;
+  --dl-on-tone: #0b0f1e;
+  --dl-thirsty: #35231f;
+  --dl-plate: #10162a;
+  --dl-glow: rgba(255, 255, 255, 0.08);
+  --dl-veil: rgba(255, 255, 255, 0.05);
+  --dl-tile-track: rgba(255, 255, 255, 0.13);
+  --dl-dawn: #1b2f4b;
+  --dl-hill: #1d4a40;
+  --dl-glass: #1c2d47;
+  --dl-step-low: #2a5f50;
+  --dl-tone-blue: #8296ff;
+  --dl-tone-violet: #a48dff;
+  --dl-tone-coral: #ff7390;
+  --dl-tone-green: #2cc38e;
+  --dl-tone-sky: #4aaef5;
+  --dl-tone-sun: #f0ae35;
+  --dl-tone-pink: #f283ba;
+  --dl-tone-ink: #97a3cf;
+  --dl-soft-blue: #222c58;
+  --dl-soft-violet: #2a2453;
+  --dl-soft-coral: #3a1f30;
+  --dl-soft-green: #14352f;
+  --dl-soft-sky: #15304c;
+  --dl-soft-sun: #392d18;
+  --dl-soft-pink: #3a1f38;
+  --dl-soft-ink: #232b47;
+  --dl-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 36px -24px rgba(0, 0, 0, 0.8);
+}
+/* White utilities mean "card" or "switch pill" in the app, but stay white on
+   the painted hero (.dl-light). */
+.dl[data-theme="dark"] .bg-white:not(.dl-light *) { background-color: var(--dl-surface); }
+.dl[data-theme="dark"] .bg-white.shadow-sm:not(.dl-light *) { background-color: var(--dl-raised); }
+.dl[data-theme="dark"] :is(.bg-white\/70, .bg-white\/80, .bg-white\/85, .bg-white\/90, .bg-white\/95):not(.dl-light *) { background-color: rgba(20, 26, 46, 0.94); }
+
+.dl .dl-light { color: var(--dl-ink); color-scheme: light; }
+
+.dl *,
+.dl *::before,
+.dl *::after {
+  box-sizing: border-box;
+}
+
+.dl h1,
+.dl h2,
+.dl h3,
+.dl h4,
+.dl-display {
+  font-family: var(--font-dl-display), Georgia, serif;
+  /* Unlayered so it beats the site's global heading font. No colour here, so
+     Tailwind text colours still apply. */
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Components sit in Tailwind's components layer so utility classes
+   (md:hidden, p-0, h-9...) can override them. */
+@layer components {
+.dl-card {
+  background: var(--dl-surface);
+  border: 1px solid var(--dl-line);
+  border-radius: var(--dl-radius);
+  box-shadow: var(--dl-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.dl-card:hover {
+  box-shadow: 0 1px 2px rgba(14, 21, 48, 0.04), 0 22px 44px -24px rgba(52, 81, 232, 0.28);
+  border-color: var(--dl-hover-line);
+}
+
+.dl-label {
+  font-family: var(--font-dl-display), Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--dl-ink);
+}
+
+/* Small caps eyebrow above a title. */
+.dl-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dl-ink-3);
+}
+
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.dl-btn:active {
+  transform: translateY(1px);
+}
+.dl-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dl-btn-primary {
+  background: var(--dl-primary);
+  color: #fff;
+}
+.dl-btn-primary:hover:not(:disabled) {
+  background: var(--dl-primary-2);
+}
+.dl-btn-ai {
+  background: var(--dl-ai);
+  color: #fff;
+}
+.dl-btn-ai:hover:not(:disabled) {
+  opacity: 0.92;
+}
+.dl-btn-ghost {
+  background: var(--dl-surface);
+  border-color: var(--dl-line);
+  color: var(--dl-ink);
+}
+.dl-btn-ghost:hover:not(:disabled) {
+  border-color: var(--dl-line-2);
+  background: var(--dl-surface-2);
+}
+.dl-btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.dl-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--dl-line);
+  background: var(--dl-surface);
+  color: var(--dl-ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dl-input:focus {
+  border-color: var(--dl-primary);
+  box-shadow: 0 0 0 3px rgba(91, 91, 246, 0.15);
+}
+textarea.dl-input {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.dl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dl-chip-indigo { background: var(--dl-primary-soft); color: var(--dl-primary-2); }
+.dl-chip-coral { background: var(--dl-coral-soft); color: var(--dl-coral); }
+.dl-chip-mint { background: var(--dl-mint-soft); color: var(--dl-mint); }
+.dl-chip-amber { background: var(--dl-amber-soft); color: var(--dl-amber); }
+.dl-chip-sky { background: var(--dl-sky-soft); color: var(--dl-sky); }
+.dl-chip-grey { background: var(--dl-soft-ink); color: var(--dl-ink-2); }
+
+.dl-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  border: 1.5px solid var(--dl-line-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--dl-surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #fff;
+}
+.dl-check[data-on="true"] {
+  background: var(--dl-mint);
+  border-color: var(--dl-mint);
+}
+
+}
+
+.dl-ai-text {
+  background: var(--dl-ai);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dl-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.dl-scroll::-webkit-scrollbar-thumb {
+  background: var(--dl-line-2);
+  border-radius: 8px;
+}
+
+.dl-md p { margin: 0 0 8px; }
+.dl-md p:last-child { margin-bottom: 0; }
+.dl-md ul, .dl-md ol { margin: 0 0 8px; padding-left: 18px; }
+.dl-md li { margin: 2px 0; }
+.dl-md ul li { list-style: disc; }
+.dl-md ol li { list-style: decimal; }
+.dl-md strong { font-weight: 700; }
+.dl-md a { color: var(--dl-primary); text-decoration: underline; text-underline-offset: 2px; }
+.dl-md h1, .dl-md h2, .dl-md h3 { font-size: 14px; font-weight: 700; margin: 10px 0 4px; }
+.dl-md table { border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.dl-md th, .dl-md td { border: 1px solid var(--dl-line); padding: 4px 6px; text-align: left; }
+
+@keyframes dl-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.dl-in {
+  animation: dl-in 0.3s ease-out both;
+}
+@keyframes dl-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.dl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dl-primary);
+  display: inline-block;
+  animation: dl-pulse 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl-in, .dl-dot { animation: none; }
+}
+
+/* Scene animations */
+@keyframes dl-drift {
+  from { transform: translateX(-12%); }
+  to { transform: translateX(112%); }
+}
+.dl-cloud { animation: dl-drift linear infinite; }
+@keyframes dl-fly {
+  from { transform: translate(-200px, 40px); }
+  to { transform: translate(1800px, -60px); }
+}
+.dl-plane { animation: dl-fly 38s linear infinite; }
+@keyframes dl-rain {
+  from { transform: translateY(-40px); }
+  to { transform: translateY(560px); }
+}
+.dl-rain line { animation: dl-rain 0.9s linear infinite; }
+@keyframes dl-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.dl-star { animation: dl-twinkle 3s ease-in-out infinite; }
+@keyframes dl-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.dl-bob { animation: dl-bob 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dl-cloud, .dl-plane, .dl-rain line, .dl-star, .dl-bob { animation: none; }
+}
+
+.dl-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 14px;
+  text-align: left;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.dl-tile:hover {
+  border-color: var(--dl-line-2);
+  box-shadow: 0 14px 30px -22px rgba(20, 23, 28, 0.35);
+}
+
+/* ── Motion extras ──────────────────────────────────────────────────── */
+
+/* Confetti burst, spawned by burst() in components/move/motion.tsx. */
+.dl-burst {
+  position: fixed;
+  z-index: 80;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.dl-burst i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: dl-burst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.dl-burst b {
+  position: absolute;
+  left: 0;
+  top: -12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 13px/1 var(--font-dl), system-ui, sans-serif;
+  color: #fff;
+  background: var(--dl-solid);
+  padding: 6px 10px;
+  border-radius: 999px;
+  animation: dl-word 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes dl-burst {
+  0% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 30px)) rotate(var(--r)) scale(0.6); opacity: 0; }
+}
+@keyframes dl-word {
+  0% { transform: translate(-50%, 6px) scale(0.7); opacity: 0; }
+  20% { transform: translate(-50%, -8px) scale(1.05); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(-50%, -36px) scale(1); opacity: 0; }
+}
+
+/* Icon badge wiggle on hover of its card. */
+.dl-card:hover .dl-wiggle,
+.dl-wiggle:hover {
+  animation: dl-wiggle 0.6s ease;
+}
+@keyframes dl-wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-12deg) scale(1.08); }
+  60% { transform: rotate(9deg) scale(1.08); }
+}
+
+/* Check pop when a step is ticked. */
+.dl-check[data-on="true"] {
+  animation: dl-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes dl-pop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+
+/* Gentle float for decorative bits. */
+.dl-float { animation: dl-float 5s ease-in-out infinite; }
+@keyframes dl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Van hop when the scene is tapped. */
+.dl-hop { animation: dl-hop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes dl-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-16px) rotate(-4deg); }
+}
+
+/* Coin dropping into the jar. */
+.dl-coin { animation: dl-coin 0.9s cubic-bezier(0.55, 0, 0.75, 0.4) forwards; }
+@keyframes dl-coin {
+  0% { transform: translateY(-80px) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(120px) rotate(200deg); opacity: 0; }
+}
+
+/* Shimmering accent text. */
+.dl-shimmer {
+  background: linear-gradient(90deg, #3451e8, #7c5cff, #e5486a, #7c5cff, #3451e8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: dl-shimmer 6s linear infinite;
+}
+@keyframes dl-shimmer { to { background-position: 200% center; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-wiggle, .dl-check[data-on="true"], .dl-float, .dl-hop, .dl-coin, .dl-shimmer { animation: none !important; }
+}
+
+/* Pointer sparkle trail over the hero scene. */
+.dl-spark {
+  position: fixed;
+  z-index: 80;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  pointer-events: none;
+  background: var(--c);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: dl-spark 0.8s ease-out forwards;
+}
+@keyframes dl-spark {
+  0% { transform: scale(0.4) rotate(0); opacity: 1; }
+  100% { transform: translateY(14px) scale(1.1) rotate(120deg); opacity: 0; }
+}
+
+/* Cute hover lifts. */
+.dl .dl-btn { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s; }
+.dl .dl-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px -10px rgba(52, 81, 232, 0.55); }
+.dl .dl-btn:active:not(:disabled) { transform: translateY(0) scale(0.96); }
+
+/* Task rows slide a touch and their check box glows. */
+.dl .dl-row { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s; }
+.dl .dl-row:hover { transform: translateX(4px); }
+.dl .dl-row:hover .dl-check:not([data-on="true"]) { border-color: var(--dl-primary); box-shadow: 0 0 0 4px var(--dl-primary-soft); }
+
+/* Icons inside tiles and nav bounce on hover. */
+.dl .dl-hop-icon { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dl button:hover > .dl-hop-icon,
+.dl a:hover > .dl-hop-icon,
+.dl .dl-tile:hover .dl-hop-icon { transform: translateY(-3px) rotate(-8deg) scale(1.12); }
+
+/* Chips and stamps tilt playfully. */
+.dl .dl-chip { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dl .dl-chip:hover { transform: rotate(-3deg) scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl .dl-btn:hover, .dl .dl-row:hover, .dl .dl-chip:hover, .dl button:hover > .dl-hop-icon, .dl .dl-tile:hover .dl-hop-icon { transform: none; }
+}
+
+/* The water surface in the savings jar ripples. */
+.dl-wave { animation: dl-wave 3.2s linear infinite; }
+@keyframes dl-wave { to { transform: translateX(90px); } }
+@media (prefers-reduced-motion: reduce) { .dl-wave { animation: none; } }
+
+/* ── Planner extras ─────────────────────────────────────────────────── */
+
+/* Bike wheels and pedals. */
+.dl-spin { animation: dl-spin 1.1s linear infinite; transform-box: view-box; }
+@keyframes dl-spin { to { transform: rotate(360deg); } }
+.dl-pedal { animation: dl-pedal 0.55s ease-in-out infinite alternate; transform-box: view-box; }
+@keyframes dl-pedal { to { transform: rotate(14deg); } }
+
+/* Birds crossing the sky. */
+.dl-birds { animation: dl-birds 46s linear infinite; }
+@keyframes dl-birds {
+  from { transform: translate(-120px, 20px); }
+  to { transform: translate(1760px, -40px); }
+}
+
+/* Bubbles rising in the focus glass. */
+.dl-bubble { animation: dl-bubble 2.4s ease-in infinite; }
+@keyframes dl-bubble {
+  from { transform: translateY(0); opacity: 0.8; }
+  to { transform: translateY(-120px); opacity: 0; }
+}
+
+/* Timeline blocks. */
+.dl-block { transition: box-shadow 0.2s; }
+.dl-block:hover { box-shadow: 0 14px 28px -18px rgba(14, 21, 48, 0.55); }
+.dl-hscroll::-webkit-scrollbar { height: 8px; }
+.dl-hscroll::-webkit-scrollbar-thumb { background: var(--dl-line-2); border-radius: 8px; }
+
+.dl-check { border-color: var(--dl-line-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-spin, .dl-pedal, .dl-birds, .dl-bubble { animation: none; }
+}
+
+/* Weather in the scene. */
+@keyframes dl-rain { from { transform: translateY(-40px); } to { transform: translateY(560px); } }
+.dl-rain line { animation: dl-rain 0.9s linear infinite; }
+@keyframes dl-snow { from { transform: translate(0, -40px); } to { transform: translate(40px, 600px); } }
+.dl-snow circle { animation: dl-snow 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dl-rain line, .dl-snow circle { animation: none; } }
+
+/* Range sliders. */
+.dl-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px; background: var(--dl-line); outline: none; }
+.dl-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--dl-primary); box-shadow: 0 4px 10px -4px rgba(14,21,48,0.4); cursor: pointer; transition: transform 0.2s; }
+.dl-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.dl-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--dl-primary); cursor: pointer; }
+
+/* No visible scrollbars anywhere; scrolling still works. */
+html, body, .dl, .dl * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .dl *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Hero: city under the day's arc. */
+@keyframes dl-cloud2 { from { transform: translateX(-160px); } to { transform: translateX(var(--w)); } }
+.dl-cloud2 { animation: dl-cloud2 linear infinite; }
+@keyframes dl-balloon { from { transform: translateX(-100px); } to { transform: translateX(var(--w)); } }
+.dl-balloon { animation: dl-balloon 95s linear infinite; animation-delay: -30s; }
+@keyframes dl-rays { to { transform: rotate(360deg); } }
+.dl-rays { animation: dl-rays 40s linear infinite; }
+@keyframes dl-pulse-ring { 0% { transform: scale(0.6); opacity: 0.6; } 100% { transform: scale(1.9); opacity: 0; } }
+.dl-pulse-ring { animation: dl-pulse-ring 1.8s ease-out infinite; }
+@keyframes dl-window { 0%, 92%, 100% { opacity: 0.9; } 95% { opacity: 0.25; } }
+.dl-window { animation: dl-window 7s ease-in-out infinite; }
+
+/* Live dot. */
+@keyframes dl-live { 0% { box-shadow: 0 0 0 0 rgba(229, 72, 106, 0.55); } 100% { box-shadow: 0 0 0 8px rgba(229, 72, 106, 0); } }
+.dl-live { width: 7px; height: 7px; border-radius: 50%; background: #e5486a; animation: dl-live 1.4s ease-out infinite; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-cloud2, .dl-balloon, .dl-rays, .dl-pulse-ring, .dl-window, .dl-live { animation: none; }
+}
+
+/* Hero v3: drifting colour blooms + breathing dial marks. */
+@keyframes dl-drift-a { 50% { transform: translate(60px, 30px); } }
+@keyframes dl-drift-b { 50% { transform: translate(-70px, 20px); } }
+.dl-drift-a { animation: dl-drift-a 26s ease-in-out infinite; }
+.dl-drift-b { animation: dl-drift-b 32s ease-in-out infinite; }
+@keyframes dl-breathe { 50% { opacity: 0.12; } }
+.dl-breathe { animation: dl-breathe 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dl-drift-a, .dl-drift-b, .dl-breathe { animation: none; } }
+
+/* Horizontal scrollers fade at the edges so they read as "more this way". */
+.dl-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 48px), transparent);
+}
+
+/* Select: room for the chevron, no native arrow. */
+.dl-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 30px !important;
+  cursor: pointer;
+}
+
+/* Paper hero: everything moves a little. */
+@keyframes dl-breath { 50% { transform: translateY(-4px); } }
+.dl-breath { animation: dl-breath 8s ease-in-out infinite; }
+@keyframes dl-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.dl-sway { animation: dl-sway 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes dl-mill { to { transform: rotate(360deg); } }
+.dl-mill { animation: dl-mill 9s linear infinite; }
+@keyframes dl-birds2 { from { transform: translateX(-120px); } to { transform: translateX(var(--w)); } }
+.dl-birds2 { animation: dl-birds2 38s linear infinite; animation-delay: -12s; }
+@keyframes dl-flap { 50% { transform: scaleY(0.4); } }
+.dl-flap { animation: dl-flap 0.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .dl-breath, .dl-sway, .dl-mill, .dl-birds2, .dl-flap { animation: none; }
+}
