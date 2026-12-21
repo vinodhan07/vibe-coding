@@ -58,38 +58,20 @@ const b = (id: string, title: string, author: string, pages: number, status: Boo
 });
 
 export const SEED: LibraryState = {
-  books: [
-    b("lantern-keeper", "The Lantern Keeper", "Iris Vale", 320, "reading", "blue", "lantern", 0.92, 52, { page: 142, notes: "Chapter 9: the lighthouse scene. Read it twice." }),
-    b("salt-and-ember", "Salt & Ember", "Tomas Rhee", 288, "read", "coral", "sun", 0.78, 46, { rating: 5, finished: "2 Dec", notes: "The cooking letters made me hungry." }),
-    b("quiet-kind-of-fast", "A Quiet Kind of Fast", "June Okafor", 212, "read", "ink", "moon", 0.66, 38, { finished: "21 Nov" }),
-    b("north-of-the-orchard", "North of the Orchard", "Lena Marsh", 356, "read", "green", "leaf", 0.88, 56, { rating: 5, finished: "9 Nov" }),
-    b("small-rooms", "Small Rooms, Big Weather", "Pell Adair", 240, "want", "sky", "wave", 0.72, 42),
-    b("cartographers-daughter", "The Cartographer's Daughter", "Mina Sol", 410, "want", "violet", "mountain", 1, 60),
-    b("ninety-days-of-bread", "Ninety Days of Bread", "Arlo Finch", 198, "read", "sun", "bread", 0.62, 40, { rating: 3, finished: "28 Oct" }),
-    b("paper-moons", "Paper Moons", "Sade Ivers", 264, "want", "pink", "moon", 0.74, 44),
-    b("how-rivers-remember", "How Rivers Remember", "Ken Ota", 302, "read", "sky", "wave", 0.84, 48, { finished: "14 Oct" }),
-    b("slow-garden", "The Slow Garden", "Rosa Lind", 176, "read", "green", "leaf", 0.6, 36, { rating: 5, finished: "30 Sep" }),
-    b("field-notes-on-joy", "Field Notes on Joy", "Bea Hart", 224, "want", "sun", "sun", 0.7, 40),
-    b("copper-sky", "Under the Copper Sky", "Ravi Menon", 380, "read", "coral", "mountain", 0.94, 54, { rating: 4, finished: "11 Sep" }),
-    b("atlas-of-small-things", "Atlas of Small Things", "Noor Haddad", 290, "want", "violet", "bird", 0.8, 46),
-    b("tidewater", "Tidewater", "Ellis Crane", 256, "read", "blue", "wave", 0.76, 44, { finished: "20 Aug" }),
-  ],
-  currentId: "lantern-keeper",
-  queue: ["cartographers-daughter", "paper-moons", "small-rooms", "atlas-of-small-things", "field-notes-on-joy"],
-  goal: 24,
-  readBefore: 14,
-  pace: 28,
-  pagesLog: [22, 35, 18, 0, 41, 30, 26, 12, 38, 44, 20, 0, 33, 14],
-  heat: Array.from({ length: 84 }, (_, i) => {
-    const v = (Math.sin(i * 1.7) + Math.cos(i * 0.6) + 1.4) * 16;
-    return i % 9 === 4 ? 0 : Math.max(0, Math.round(v));
-  }),
+  books: [],
+  currentId: null,
+  queue: [],
+  goal: 12,
+  readBefore: 0,
+  pace: 0,
+  pagesLog: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  heat: Array.from({ length: 84 }, () => 0),
   learn: {
     name: "Spanish",
     flag: "ES",
-    lesson: 34,
-    streak: 17,
-    week: [true, true, true, true, false, false, false],
+    lesson: 1,
+    streak: 0,
+    week: [false, false, false, false, false, false, false],
     doneToday: false,
     xp: 0,
     idx: 0,
@@ -195,4 +177,39 @@ export function setStatus(id: string, status: BookStatus) {
 
 export function patchBook(id: string, patch: Partial<Book>) {
   libraryStore.update((s) => ({ ...s, books: s.books.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
+}
+
+export function addBook(title: string, author: string, pages: number, status: BookStatus = "want") {
+  const tones: Tone[] = ["blue", "violet", "coral", "green", "sky", "sun"];
+  const motifs: Motif[] = ["lantern", "wave", "sun", "leaf", "moon", "mountain", "bird", "bread"];
+  libraryStore.update((s) => {
+    const id = `book-${Date.now().toString(36)}`;
+    const prev = s.currentId;
+    const effectiveStatus: BookStatus = prev === null && status === "want" ? "reading" : status;
+    const book: Book = {
+      id,
+      title: title.trim(),
+      author: author.trim() || "Unknown",
+      pages: Math.max(10, pages || 200),
+      page: effectiveStatus === "read" ? Math.max(10, pages || 200) : 0,
+      status: effectiveStatus,
+      tone: tones[s.books.length % tones.length],
+      motif: motifs[s.books.length % motifs.length],
+      rating: effectiveStatus === "read" ? 4 : 0,
+      notes: "",
+      h: 0.8 + (s.books.length % 4) * 0.05,
+      w: 44 + (s.books.length % 3) * 6,
+      finished: effectiveStatus === "read" ? today() : undefined,
+    };
+    const queue = effectiveStatus === "want" ? [...s.queue, id] : effectiveStatus === "reading" && prev ? [prev, ...s.queue] : s.queue;
+    const books = effectiveStatus === "reading" && prev
+      ? [...s.books.map((x) => (x.id === prev ? { ...x, status: "want" as BookStatus } : x)), book]
+      : [...s.books, book];
+    return {
+      ...s,
+      books,
+      queue,
+      currentId: effectiveStatus === "reading" ? id : s.currentId,
+    };
+  });
 }

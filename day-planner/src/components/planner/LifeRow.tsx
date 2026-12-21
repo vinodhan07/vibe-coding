@@ -1,16 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Cake, Droplet, Footprints, Plane, Plus, Wallet } from "lucide-react";
+import { BookOpen, Cake, Droplet, Footprints, Plane, Plus } from "lucide-react";
 import { CountUp, burst, stagger } from "./motion";
 import { TONE } from "./store";
 import { healthStore, healthSummary } from "./data/health";
 import { libraryStore, librarySummary, readPages, hasCover } from "./data/library";
-import { CURRENCY, moneyStore, moneySummary } from "./data/money";
 import { plansStore, plansSummary } from "./data/plans";
 import { familyStore, familySummary } from "./data/family";
 
-type Go = (v: "health" | "library" | "money" | "plans" | "family") => void;
+type Go = (v: "health" | "library" | "plans" | "family") => void;
 
 export function sip() {
   const d = new Date();
@@ -95,27 +94,23 @@ function Tile({
   );
 }
 
-/** Five small tiles that pull today's numbers from the other pages. */
+/** Four small tiles that pull today's numbers from the other pages. */
 export default function LifeRow({ go }: { go: Go }) {
   const hs = healthStore.use();
   const ls = libraryStore.use();
-  const ms = moneyStore.use();
   const ps = plansStore.use();
   const fs = familyStore.use();
-  if (!hs || !ls || !ms || !ps || !fs) return null;
+  if (!hs || !ls || !ps || !fs) return null;
   const h = healthSummary(hs);
   const l = librarySummary(ls);
-  const m = moneySummary(ms);
   const p = plansSummary(ps);
   const f = familySummary(fs);
-  const left = Math.round(m.leftToday);
 
-  const spent = Math.max(0, m.dailyBudget - m.leftToday);
   const book = l.current;
   const cover = book && hasCover(book.id) ? `${"https://smartduke.studio/demo/day-planner"}/covers/${book.id}.webp` : null;
 
   return (
-    <div className="@container"><motion.div variants={stagger.parent} initial="hidden" animate="show" className="grid grid-cols-2 gap-3 @xl:grid-cols-3 @xl:gap-5 @4xl:grid-cols-5">
+    <div className="@container"><motion.div variants={stagger.parent} initial="hidden" animate="show" className="grid grid-cols-2 gap-3 @xl:grid-cols-2 @xl:gap-5 @4xl:grid-cols-4">
       <Tile
         onOpen={() => go("health")}
         label="Water, open Health"
@@ -186,27 +181,9 @@ export default function LifeRow({ go }: { go: Go }) {
       />
 
       <Tile
-        onOpen={() => go("money")}
-        label="Spending, open Money"
-        icon={<Wallet className="h-4 w-4" />}
-        tone={left < 0 ? "coral" : "sun"}
-        title="Left today"
-        value={
-          <>
-            {left < 0 ? "−" : ""}
-            {CURRENCY}
-            <CountUp value={Math.abs(left)} />
-          </>
-        }
-        unit={`of ${CURRENCY}${Math.round(m.dailyBudget)}`}
-        sub={m.nextBill ? `${m.nextBill.name} due ${m.nextBill.days === 0 ? "today" : `in ${m.nextBill.days}d`}` : "No bills due"}
-        pct={spent / Math.max(1, m.dailyBudget)}
-      />
-
-      <Tile
         onOpen={() => go(p.nextTrip ? "plans" : "family")}
         label="Coming up, open Plans"
-        className="col-span-2 @xl:col-span-2 @4xl:col-span-1"
+        className="col-span-2 @xl:col-span-1"
         icon={<Plane className="h-4 w-4" />}
         tone="coral"
         title="Coming up"

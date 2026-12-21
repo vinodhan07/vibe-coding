@@ -6,13 +6,8 @@ import { ArrowUp, Clock3, NotebookPen, PanelRightClose, X } from "lucide-react";
 import { TONE, fmt, uid, update, type DayState } from "./store";
 import { burst } from "./motion";
 import { healthStore, healthSummary } from "./data/health";
-
-const TOMORROW: { at: string; title: string; tone: keyof typeof TONE }[] = [
-  { at: "07:00", title: "Run 5k by the river", tone: "green" },
-  { at: "09:30", title: "Team stand-up", tone: "blue" },
-  { at: "12:30", title: "Pick up Ana's gift", tone: "pink" },
-  { at: "18:00", title: "Kiki's swim class", tone: "sky" },
-];
+import { calendarStore, iso, KIND_TONE } from "./data/calendar";
+import { goalPct, plansStore } from "./data/plans";
 
 /** Four small rings: how today is going, from every page's data. */
 function SoFar({ s }: { s: DayState }) {
@@ -56,7 +51,17 @@ function SoFar({ s }: { s: DayState }) {
 /** The right-hand column: what's next, and a notepad for the day. */
 export default function NotesPanel({ s, minutes, onCollapse }: { s: DayState; minutes: number; onCollapse?: () => void }) {
   const [text, setText] = useState("");
+  const cal = calendarStore.use();
+  const ps = plansStore.use();
   const next = s.blocks.filter((b) => b.end > minutes).sort((a, b) => a.start - b.start).slice(0, 3);
+  const tmr = new Date();
+  tmr.setDate(tmr.getDate() + 1);
+  const tmrKey = iso(tmr);
+  const tomorrowItems = (cal?.events ?? [])
+    .filter((e) => e.date === tmrKey)
+    .sort((a, b) => (a.start ?? 0) - (b.start ?? 0))
+    .slice(0, 4)
+    .map((e) => ({ at: e.start != null ? fmt(e.start) : "All day", title: e.title, tone: KIND_TONE[e.kind] }));
 
   function add(e: React.FormEvent) {
     e.preventDefault();
@@ -152,22 +157,48 @@ export default function NotesPanel({ s, minutes, onCollapse }: { s: DayState; mi
 
         <SoFar s={s} />
 
+        {ps && ps.goals.length > 0 && (
+          <>
+            <p className="dl-eyebrow mt-7 mb-2">Plans</p>
+            <div className="space-y-2">
+              {ps.goals.slice(0, 3).map((g) => {
+                const pct = Math.round(goalPct(g) * 100);
+                return (
+                  <div key={g.id} className="rounded-xl px-2.5 py-2" style={{ background: "var(--dl-surface-2)" }}>
+                    <div className="flex items-center justify-between text-[12px]">
+                      <span className="truncate font-semibold">{g.short || g.name}</span>
+                      <span className="font-semibold tabular-nums text-[var(--dl-ink-3)]">{pct}%</span>
+                    </div>
+                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full" style={{ background: "var(--dl-line)" }}>
+                      <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: TONE[g.tone].bg }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+
         <p className="dl-eyebrow mt-7 mb-2">Tomorrow</p>
         <div className="space-y-1.5">
-          {TOMORROW.map((t, i) => (
-            <motion.div
-              key={t.title}
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 + i * 0.06 }}
-              whileHover={{ x: -3 }}
-              className="flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--dl-surface-2)]"
-            >
-              <span className="w-10 shrink-0 text-[11.5px] font-semibold text-[var(--dl-ink-3)] tabular-nums">{t.at}</span>
-              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: TONE[t.tone].bg }} />
-              <span className="min-w-0 flex-1 truncate text-[13px]">{t.title}</span>
-            </motion.div>
-          ))}
+          {tomorrowItems.length === 0 ? (
+            <p className="px-1 text-[12.5px] text-[var(--dl-ink-3)]">Nothing on tomorrow yet.</p>
+          ) : (
+            tomorrowItems.map((t, i) => (
+              <motion.div
+                key={`${t.title}-${i}`}
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 + i * 0.06 }}
+                whileHover={{ x: -3 }}
+                className="flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--dl-surface-2)]"
+              >
+                <span className="w-12 shrink-0 text-[11.5px] font-semibold text-[var(--dl-ink-3)] tabular-nums">{t.at}</span>
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: TONE[t.tone].bg }} />
+                <span className="min-w-0 flex-1 truncate text-[13px]">{t.title}</span>
+              </motion.div>
+            ))
+          )}
         </div>
       </div>
 

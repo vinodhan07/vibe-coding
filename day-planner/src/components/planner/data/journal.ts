@@ -27,6 +27,7 @@ export interface JournalState {
   days: Record<string, DayLog>;
   entries: Entry[];
   focusWeek: number[]; // sessions Mon..Sun for days before today
+  garden?: number; // planted seeds in Focus garden
 }
 
 export const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -89,15 +90,10 @@ function seedDays(): Record<string, DayLog> {
 
 export const SEED: JournalState = {
   v: 1,
-  days: seedDays(),
-  entries: [
-    { id: "e1", date: "2026-12-17", title: "The deck finally has a spine", text: "Moved the customer quote to slide one and everything after it made sense. Stop opening with charts.", mood: 4, tags: ["work", "win"] },
-    { id: "e2", date: "2026-12-15", title: "Slow Monday", text: "Woke tired, skipped the run, did a short walk instead. That was enough. Early night.", mood: 2, tags: ["rest"] },
-    { id: "e3", date: "2026-12-13", title: "Market with Ana", text: "Bought too many oranges and a small blue bowl. We talked about the ceramics class for an hour.", mood: 5, tags: ["friends", "weekend"] },
-    { id: "e4", date: "2026-12-10", title: "Chapter 3 draft", text: "Wrote 1,800 words at the library. The harbour scene still needs a reason to exist.", mood: 4, tags: ["writing"] },
-    { id: "e5", date: "2026-12-06", title: "Saying no", text: "Turned down the weekend workshop. Felt guilty for ten minutes, then relieved for the rest of the day.", mood: 3, tags: ["boundaries"] },
-  ],
-  focusWeek: [3, 4, 2, 5, 3, 2, 1],
+  days: {},
+  entries: [],
+  focusWeek: [0, 0, 0, 0, 0, 0, 0],
+  garden: 0,
 };
 
 export const journalStore = registerStore<JournalState>("planner_journal_v1", SEED);

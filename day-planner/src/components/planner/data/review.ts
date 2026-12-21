@@ -18,17 +18,7 @@ export interface ReviewState {
 }
 
 export const reviewStore = registerStore<ReviewState>("planner_review_v1", {
-  reviews: [
-    {
-      week: "2026-12-07",
-      wins: "Ran 14k without stopping. Chapter 2 is done.",
-      change: "Stop checking mail before ten.",
-      highlights: ["A long call with Mum", "The deck finally clicked"],
-      top: ["Pitch deck draft", "Long run 16k", "Book dentist"],
-      word: "Steady",
-      stats: { tasks: "18/22", focus: 19.5, habits: 71, mood: 3.6 },
-    },
-  ],
+  reviews: [],
 });
 
 export const weekNo = (d: Date) => {

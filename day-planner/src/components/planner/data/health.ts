@@ -42,31 +42,17 @@ export const PLATE_GOAL = { veg: 3, protein: 2, grains: 2, fruit: 2 };
 
 export const SEED: HealthState = {
   v: 1,
-  water: { glasses: 3, goal: 8, last: 8 * 60 + 50 },
+  water: { glasses: 0, goal: 8, last: 0 },
   workout: {
-    name: "Upper body + core",
-    exercises: [
-      { id: "e1", name: "Push-ups", sets: 3, reps: "12 reps", done: 3, muscles: ["chest", "arms"] },
-      { id: "e2", name: "Dumbbell press", sets: 3, reps: "10 × 8 kg", done: 1, muscles: ["shoulders", "arms"] },
-      { id: "e3", name: "Bent-over row", sets: 3, reps: "10 × 10 kg", done: 0, muscles: ["back", "arms"] },
-      { id: "e4", name: "Plank", sets: 3, reps: "45 sec", done: 0, muscles: ["core"] },
-      { id: "e5", name: "Goblet squat", sets: 2, reps: "12 × 12 kg", done: 0, muscles: ["legs", "core"] },
-    ],
+    name: "Today's workout",
+    exercises: [],
   },
-  trainedThisWeek: { legs: ["Mon"], core: ["Mon", "Wed"], back: ["Wed"] },
-  steps: { today: 4280, goal: 8000, week: [6240, 8410, 5120, 9830, 4280, 0, 0] },
-  sleep: { bed: 23 * 60 + 15, wake: 6 * 60 + 45, nights: [6.4, 7.3, 8.1, 5.8, 7.6, 6.9, 7.5] },
-  plate: { veg: 1, protein: 1, grains: 1, fruit: 0 },
-  meals: [
-    { id: "m1", day: 0, name: "Lentil soup", items: ["Red lentils", "Carrots", "Onions", "Lemons"], on: true },
-    { id: "m2", day: 1, name: "Chickpea curry", items: ["Chickpeas", "Spinach", "Coconut milk", "Rice", "Onions"], on: true },
-    { id: "m3", day: 2, name: "Pasta primavera", items: ["Pasta", "Courgette", "Peas", "Parmesan"], on: true },
-    { id: "m4", day: 3, name: "Salmon + greens", items: ["Salmon", "Broccoli", "Lemons", "Potatoes"], on: true },
-    { id: "m5", day: 4, name: "Veggie tacos", items: ["Tortillas", "Black beans", "Avocados", "Tomatoes"], on: true },
-    { id: "m6", day: 5, name: "Shakshuka", items: ["Eggs", "Tomatoes", "Peppers", "Bread"], on: false },
-    { id: "m7", day: 6, name: "Roast + veg", items: ["Chicken", "Potatoes", "Carrots", "Broccoli"], on: false },
-  ],
-  bought: ["Red lentils", "Carrots", "Onions"],
+  trainedThisWeek: {},
+  steps: { today: 0, goal: 8000, week: [0, 0, 0, 0, 0, 0, 0] },
+  sleep: { bed: 23 * 60, wake: 7 * 60, nights: [0, 0, 0, 0, 0, 0, 0] },
+  plate: { veg: 0, protein: 0, grains: 0, fruit: 0 },
+  meals: [],
+  bought: [],
 };
 
 export const healthStore = registerStore<HealthState>("planner_health_v1", SEED);

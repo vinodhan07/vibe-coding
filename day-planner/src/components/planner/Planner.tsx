@@ -2,16 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, CalendarDays, Cloud, CloudRain, CloudSnow, HeartPulse, House, Moon, MoonStar, Mountain, NotebookPen, PenLine, Plus, RotateCcw, Search, Sun, Sunrise, Sunset, SunMoon, Sparkles, Users, Wallet, X } from "lucide-react";
-import LiveFeed from "./LiveFeed";
+import { BookOpen, Cake, CalendarDays, Cloud, CloudRain, CloudSnow, HeartPulse, House, Moon, MoonStar, Mountain, NotebookPen, PenLine, Plus, RotateCcw, Search, Sun, Sunrise, Sunset, SunMoon, Sparkles, X } from "lucide-react";
 import DayDial from "./DayDial";
 import CommandBar, { type Command } from "./CommandBar";
 import LifeRow, { sip } from "./LifeRow";
 import { healthStore, healthSummary } from "./data/health";
 import { libraryStore, readPages } from "./data/library";
-import { CURRENCY, moneyStore, spentToday } from "./data/money";
 import { journalStore, journalSummary } from "./data/journal";
 import CloseDay, { type DayStat } from "./CloseDay";
+import CalendarView from "./pages/CalendarView";
+import PlansView from "./pages/PlansView";
+import HealthView from "./pages/HealthView";
+import FamilyView from "./pages/FamilyView";
+import LibraryView from "./pages/LibraryView";
+import JournalView from "./pages/JournalView";
 import { CountUp, RiseText, Ticker, burst, trail } from "./motion";
 import { TONE, fmt, resetDay, useDay, type DayState } from "./store";
 import { RESETTERS } from "./kv";
@@ -24,15 +28,14 @@ import QuickCapture, { quickCapture } from "./QuickCapture";
 import { startLinks } from "./links";
 import { DayTimeline, FocusCard, HabitBoard, MoodCard, TasksCard, WeekCard } from "./widgets";
 
-export type View = "today" | "calendar" | "plans" | "health" | "money" | "family" | "library" | "journal";
+export type View = "today" | "calendar" | "plans" | "health" | "family" | "library" | "journal";
 
 const NAV: { id: View; label: string; Icon: typeof House }[] = [
   { id: "today", label: "Today", Icon: House },
   { id: "calendar", label: "Calendar", Icon: CalendarDays },
   { id: "plans", label: "Plans", Icon: Mountain },
   { id: "health", label: "Health", Icon: HeartPulse },
-  { id: "money", label: "Money", Icon: Wallet },
-  { id: "family", label: "Family", Icon: Users },
+  { id: "family", label: "Birthdays", Icon: Cake },
   { id: "library", label: "Library", Icon: BookOpen },
   { id: "journal", label: "Journal", Icon: PenLine },
 ];
@@ -125,24 +128,24 @@ function Today({ s, now, onCloseDay, go }: { s: DayState; now: Date; onCloseDay:
         }}
         title="Tap the scene"
       >
-        <DayScene phase={phase} minutes={sceneMin} hop={hop} weather={weather.id} className="min-h-[600px] sm:min-h-[420px]">
-          <div className="flex h-full flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-center lg:gap-8">
+        <DayScene phase={phase} minutes={sceneMin} hop={hop} weather={weather.id} className="min-h-[560px] sm:min-h-[420px]">
+          <div className="flex h-full flex-col gap-5 p-4 sm:gap-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8">
             {/* Left: greeting, the day in three numbers, actions */}
             <div className="flex min-w-0 flex-1 flex-col">
-              <div className="flex items-center justify-between gap-3">
-                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-white/90 uppercase">
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.16em] text-white/90 uppercase sm:text-[11px] sm:tracking-[0.18em]">
                   <span className="dl-live" /> Live · {now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}
                 </p>
                 <button
                   onClick={() => setWx((w) => (w + 1) % WEATHER.length)}
                   title="Tap to change the weather"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/25 lg:hidden"
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/25 lg:hidden"
                 >
                   <weather.Icon className="h-3.5 w-3.5" />
                   <LiveClock baseMin={realMin} />
                 </button>
               </div>
-              <h1 className="mt-3 text-[44px] leading-[0.98] text-white sm:text-[60px] lg:text-[68px]" style={{ textShadow: "0 2px 30px rgba(10,16,48,0.3)" }}>
+              <h1 className="mt-3 text-[38px] leading-[0.98] text-white min-[400px]:text-[44px] sm:text-[60px] lg:text-[68px]" style={{ textShadow: "0 2px 30px rgba(10,16,48,0.3)" }}>
                 <RiseText text={`${hello},`} delay={0.1} />
                 <br />
                 <span className="italic opacity-95">
@@ -171,12 +174,12 @@ function Today({ s, now, onCloseDay, go }: { s: DayState; now: Date; onCloseDay:
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7 + i * 0.08, type: "spring", stiffness: 260, damping: 24 }}
                     whileHover={{ y: -3 }}
-                    className="rounded-2xl border border-white/25 bg-white/12 px-3 py-2.5 text-white backdrop-blur-md"
+                    className="rounded-2xl border border-white/25 bg-white/12 px-2.5 py-2 text-white backdrop-blur-md sm:px-3 sm:py-2.5"
                   >
-                    <p className="text-[10.5px] font-semibold tracking-[0.12em] text-white/75 uppercase">{x.k}</p>
+                    <p className="text-[10px] font-semibold tracking-[0.12em] text-white/75 uppercase sm:text-[10.5px]">{x.k}</p>
                     <p className="mt-0.5 flex items-baseline gap-1">
-                      <span className="dl-display text-[28px] leading-none"><CountUp value={x.v} /></span>
-                      <span className="text-[12px] text-white/70">/ {x.of}</span>
+                      <span className="dl-display text-[24px] leading-none sm:text-[28px]"><CountUp value={x.v} /></span>
+                      <span className="text-[11.5px] text-white/70 sm:text-[12px]">/ {x.of}</span>
                     </p>
                     <span className="mt-2 block h-1 overflow-hidden rounded-full bg-white/20">
                       <motion.span className="block h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${x.of ? (x.v / x.of) * 100 : 0}%` }} transition={{ delay: 0.9 + i * 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
@@ -224,7 +227,7 @@ function Today({ s, now, onCloseDay, go }: { s: DayState; now: Date; onCloseDay:
                 <span className="text-white/75">· {weather.temp}° {weather.label}</span>
               </button>
               <div className="hidden sm:block"><DayDial blocks={s.blocks} minutes={sceneMin} size={300} /></div>
-              <div className="sm:hidden"><DayDial blocks={s.blocks} minutes={sceneMin} size={270} /></div>
+              <div className="max-w-full sm:hidden"><DayDial blocks={s.blocks} minutes={sceneMin} size={260} /></div>
             </div>
           </div>
         </DayScene>
@@ -341,22 +344,6 @@ export default function Planner() {
         return `${n} pages logged`;
       },
     },
-    {
-      id: "spend",
-      label: "Add a spend",
-      hint: "spent 12 coffee",
-      group: "Log",
-      Icon: Wallet,
-      prefixes: ["spent", "spend", "paid"],
-      run: (t) => {
-        const amount = Number(t.match(/\d+(\.\d+)?/)?.[0] ?? 0);
-        if (!amount) return "Add an amount, like “spent 12 coffee”";
-        const label = t.replace(/^(spent|spend|paid)\s*/i, "").replace(/[$₹€£]?\d+(\.\d+)?/, "").trim() || "Spend";
-        const d = new Date();
-        moneyStore.update((m) => ({ ...m, spends: [...m.spends, { id: Math.random().toString(36).slice(2, 9), label: label[0].toUpperCase() + label.slice(1), amount, cat: "food", at: fmt(d.getHours() * 60 + d.getMinutes()) }] }));
-        return `${CURRENCY}${amount} logged`;
-      },
-    },
   );
   const hs = healthStore.get();
   const hsum = healthSummary(hs);
@@ -372,7 +359,6 @@ export default function Planner() {
     { label: "Water", value: hsum.glasses, of: hsum.glassGoal, unit: "glasses", color: "#1d8fe1" },
     { label: "Steps", value: hsum.steps, of: hsum.stepGoal, color: "#0e9f6e" },
     { label: "Pages read", value: ls.pagesLog?.[ls.pagesLog.length - 1] ?? 0, color: "#7c5cff" },
-    { label: `Spent (${CURRENCY})`, value: Math.round(spentToday(moneyStore.get())), color: "#d48a00" },
     { label: "Grateful for", value: js.gratitudeToday, of: 3, color: "#e0559b" },
   ];
 
@@ -437,15 +423,17 @@ export default function Planner() {
       </aside>
 
       {/* Main */}
-      <main className="dl-scroll relative min-w-0 flex-1 overflow-y-auto pb-24 md:pb-10">
+      <main className="dl-scroll relative min-w-0 flex-1 overflow-y-auto overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-10">
         <div className="mx-auto max-w-[1180px] px-3 pt-3 sm:px-6 sm:pt-4">
           {view === "today" && <Today s={s} now={now} onCloseDay={() => setCloseOpen(true)} go={setView} />}
-          {view !== "today" && <InDownload />}
+          {view === "calendar" && <CalendarView />}
+          {view === "plans" && <PlansView />}
+          {view === "health" && <HealthView />}
+          {view === "family" && <FamilyView />}
+          {view === "library" && <LibraryView />}
+          {view === "journal" && <JournalView />}
         </div>
       </main>
-
-
-      <LiveFeed />
 
       {/* Notes: a column on wide screens (can be hidden), a drawer below that */}
       <AnimatePresence initial={false}>
@@ -469,15 +457,15 @@ export default function Planner() {
 
       <button
         onClick={() => (window.matchMedia("(min-width: 1280px)").matches ? showNotes(true) : setNotesOpen(true))}
-        className={`dl-btn dl-btn-ai fixed right-4 bottom-20 z-10 h-12 rounded-full px-5 shadow-lg md:bottom-6 ${notesShown ? "xl:hidden" : ""}`}
+        className={`dl-btn dl-btn-ai fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 h-12 rounded-full px-5 shadow-lg md:bottom-6 ${notesShown ? "xl:hidden" : ""}`}
       >
         <NotebookPen className="h-4 w-4" /> Notes
       </button>
 
       {notesOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/30 xl:hidden" onClick={() => setNotesOpen(false)}>
-          <div className="dl-in relative flex h-full w-full max-w-[420px] bg-white" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setNotesOpen(false)} aria-label="Close notes" className="absolute top-3.5 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full hover:bg-black/5">
+          <div className="dl-in relative flex h-full w-full max-w-[420px] bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setNotesOpen(false)} aria-label="Close notes" className="absolute top-[calc(0.625rem+env(safe-area-inset-top))] right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5">
               <X className="h-4 w-4" />
             </button>
             <NotesPanel s={s} minutes={minutes} />
@@ -487,20 +475,20 @@ export default function Planner() {
 
       <WeeklyReview />
       <QuickCapture />
-      <button onClick={quickAdd} aria-label="Quick add" className="fixed right-4 bottom-[136px] z-10 flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg md:hidden" style={{ background: "var(--dl-primary)" }}>
+      <button onClick={quickAdd} aria-label="Quick add" className="fixed right-4 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex h-12 w-12 items-center justify-center rounded-full text-white shadow-lg md:hidden" style={{ background: "var(--dl-primary)" }}>
         <Plus className="h-5 w-5" strokeWidth={2.5} />
       </button>
       <CommandBar open={cmdOpen} setOpen={setCmdOpen} commands={commands} />
       <CloseDay open={closeOpen} onClose={() => setCloseOpen(false)} name={s.name} startMin={minutes} blocks={s.blocks} stats={stats} />
 
       {/* Bottom bar on phones */}
-      <nav className="fixed inset-x-0 bottom-0 z-10 flex border-t bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" style={{ borderColor: "var(--dl-line)" }}>
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex border-t bg-white/95 px-0.5 pt-0.5 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" style={{ borderColor: "var(--dl-line)" }}>
         {NAV.map(({ id, label, Icon }) => {
           const on = view === id;
           return (
-            <button key={id} onClick={() => setView(id)} className="flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[9px] font-semibold tracking-tight" style={{ color: on ? "var(--dl-primary)" : "var(--dl-ink-3)" }}>
-              <Icon className="h-5 w-5" />
-              {label}
+            <button key={id} onClick={() => setView(id)} className="flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 text-[9.5px] leading-none font-semibold tracking-tight" style={{ color: on ? "var(--dl-primary)" : "var(--dl-ink-3)" }}>
+              <Icon className="h-5 w-5 shrink-0" />
+              <span className="max-w-full truncate">{label}</span>
             </button>
           );
         })}

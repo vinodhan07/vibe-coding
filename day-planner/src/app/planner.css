@@ -79,6 +79,7 @@
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.005em;
+  overflow-x: clip;
 }
 
 /* Dark theme: <body data-theme="dark">, set by components/planner/theme.ts. */
@@ -666,3 +667,82 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, .dl *::-webkit-scrollbar { dis
 @media (prefers-reduced-motion: reduce) {
   .dl-breath, .dl-sway, .dl-mill, .dl-birds2, .dl-flap { animation: none; }
 }
+
+/* ── Mobile polish (360px–430px viewports) ─────────────────────────── */
+@media (max-width: 639px) {
+  .dl .dl-btn {
+    min-height: 40px;
+  }
+  .dl .dl-btn-sm {
+    min-height: 38px;
+    padding: 0 12px;
+  }
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .dl .dl-input {
+    font-size: 16px;
+    min-height: 40px;
+  }
+  /* Expanded touch hit area on checkboxes without changing visual size */
+  .dl .dl-check {
+    position: relative;
+  }
+  .dl .dl-check::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+  /* Larger slider thumb for touch */
+  .dl .dl-range::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  /* Keep modals scrollable & inside viewport on short phones */
+  [role="dialog"][aria-label="Close the day"] {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+  [role="dialog"][aria-label="Weekly review"] {
+    max-height: calc(100dvh - 1rem);
+  }
+  [role="dialog"][aria-label="Quick add"] {
+    max-height: calc(100dvh - 12vh);
+    overflow-y: auto;
+  }
+  [role="dialog"][aria-label="Command bar"] {
+    max-height: calc(100dvh - 16vh);
+  }
+}
+
+/* Plans mountain & flag animations */
+@keyframes dl-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.dl-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dl-sway 3.6s ease-in-out infinite;
+}
+
+@keyframes dl-wave-flag {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-5deg) scaleX(0.92); }
+}
+.dl-wave-flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dl-wave-flag 2.2s ease-in-out infinite;
+}
+
+@keyframes dl-climber-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.dl-climber-bob {
+  animation: dl-climber-bob 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-sway, .dl-wave-flag, .dl-climber-bob { animation: none; }
+}
+

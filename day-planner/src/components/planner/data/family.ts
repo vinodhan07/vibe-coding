@@ -28,11 +28,19 @@ export interface Rota {
   turn: number;
 }
 
+export interface WishItem {
+  id: string;
+  text: string;
+  done: boolean;
+}
+
 export interface Birthday {
   id: string;
   name: string;
   date: string; // MM-DD
   age?: number; // age they'll turn
+  wish?: string; // birthday wish note
+  wishes?: WishItem[]; // checkable gift/wish ideas
   tone: Tone;
 }
 
@@ -74,50 +82,16 @@ export interface FamilyState {
 
 export const SEED: FamilyState = {
   people: [
-    { id: "maya", name: "Vinodhan", role: "Me", tone: "coral", look: { skin: "#c68b62", hair: "#1c1a24", hairStyle: "short", shirt: "#e5486a" } },
-    { id: "arjun", name: "Arjun", role: "Dad", tone: "blue", look: { skin: "#c68b62", hair: "#1c1a24", hairStyle: "short", shirt: "#3451e8" } },
-    { id: "kiki", name: "Kiki", role: "8 years", tone: "sun", look: { skin: "#d9a07a", hair: "#3a2418", hairStyle: "curly", shirt: "#ffc53d" } },
-    { id: "rosa", name: "Rosa", role: "Grandma", tone: "violet", look: { skin: "#efc6a8", hair: "#d9dbe4", hairStyle: "grey", shirt: "#7c5cff" } },
+    { id: "vinodhan", name: "Vinodhan", role: "Me", tone: "coral", look: { skin: "#c68b62", hair: "#1c1a24", hairStyle: "short", shirt: "#e5486a" } },
   ],
-  rota: [
-    { id: "r1", job: "School run", icon: "car", order: ["arjun", "maya", "rosa"], turn: 0 },
-    { id: "r2", job: "Dinner", icon: "pan", order: ["maya", "arjun", "rosa"], turn: 1 },
-    { id: "r3", job: "Dishes", icon: "dish", order: ["kiki", "arjun", "maya"], turn: 0 },
-    { id: "r4", job: "Bins out", icon: "bin", order: ["arjun", "kiki"], turn: 1 },
-  ],
-  birthdays: [
-    { id: "b1", name: "Ana", date: "12-29", age: 34, tone: "pink" },
-    { id: "b2", name: "Kiki", date: "01-14", age: 9, tone: "sun" },
-    { id: "b3", name: "Rosa", date: "03-02", age: 71, tone: "violet" },
-  ],
-  wheel: ["Vacuum", "Laundry", "Bathroom", "Windows", "Fridge clean", "Sheets", "Dusting", "Car wash"],
-  friends: [
-    { id: "f1", name: "Mum", last: 9, every: 4, tone: "coral" },
-    { id: "f2", name: "Leo", last: 21, every: 14, tone: "blue" },
-    { id: "f3", name: "Priya", last: 3, every: 7, tone: "green" },
-    { id: "f4", name: "Sam", last: 34, every: 30, tone: "violet" },
-    { id: "f5", name: "Uncle Ravi", last: 15, every: 21, tone: "sun" },
-  ],
-  plants: [
-    { id: "p1", name: "Monty", kind: "monstera", every: 4, since: 5 },
-    { id: "p2", name: "Spike", kind: "cactus", every: 14, since: 6 },
-    { id: "p3", name: "Fernanda", kind: "fern", every: 2, since: 3 },
-    { id: "p4", name: "Sly", kind: "snake", every: 10, since: 2 },
-  ],
-  chores: [
-    { id: "c1", text: "Fix the wobbly chair", who: "arjun", done: false },
-    { id: "c2", text: "Tidy the toy corner", who: "kiki", done: true },
-    { id: "c3", text: "Book the boiler service", who: "maya", done: false },
-    { id: "c4", text: "Fold the laundry", who: "rosa", done: false },
-  ],
-  groceries: [
-    { id: "g1", text: "Oat milk ×2", who: "maya", done: false },
-    { id: "g2", text: "Basmati rice", who: "arjun", done: false },
-    { id: "g3", text: "Strawberries", who: "kiki", done: true },
-    { id: "g4", text: "Coriander + limes", who: "rosa", done: false },
-    { id: "g5", text: "Dishwasher tablets", who: "arjun", done: false },
-  ],
-  week: { maya: 7, arjun: 5, kiki: 4, rosa: 6 },
+  rota: [],
+  birthdays: [],
+  wheel: [],
+  friends: [],
+  plants: [],
+  chores: [],
+  groceries: [],
+  week: {},
 };
 
 export const familyStore = registerStore<FamilyState>("planner_family_v1", SEED);

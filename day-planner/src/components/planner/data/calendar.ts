@@ -44,16 +44,9 @@ const rel = (n: number) => {
 };
 const h = (hh: number, mm = 0) => hh * 60 + mm;
 
-// Seeded around today so the month always looks lived in.
+// Start empty so Vinodhan adds his own dates cleanly.
 const SEED: CalendarState = {
-  events: [
-    { id: "e1", title: "LLM study hour", date: rel(-3), start: h(19), end: h(20), kind: "me", where: "Desk", weekly: true },
-    { id: "e2", title: "Evening run 5k", date: rel(1), start: h(18), end: h(19), kind: "health", where: "Park track", weekly: true },
-    { id: "e3", title: "Startup focus block", date: rel(-4), start: h(9, 30), end: h(11), kind: "work", weekly: true },
-    { id: "e4", title: "Movie night", date: rel(5), start: h(20), end: h(22), kind: "me", where: "Home" },
-    { id: "e5", title: "Read 10 pages", date: rel(0), start: h(21), end: h(21, 30), kind: "me" },
-    { id: "e6", title: "Weekend MVP ship", date: rel(4), start: h(15), end: h(17), kind: "work" },
-  ],
+  events: [],
 };
 
 export const calendarStore = registerStore<CalendarState>("planner_calendar_v1", SEED);

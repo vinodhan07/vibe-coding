@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { scheduleSync } from "./kv";
 
 /**
  * Everything the planner knows about your day, kept in localStorage.
@@ -71,40 +72,12 @@ const h = (hh: number, mm = 0) => hh * 60 + mm;
 export const SEED: DayState = {
   v: 1,
   name: "Vinodhan",
-  blocks: [
-    { id: "b1", title: "Morning walk", start: h(7), end: h(7, 45), tone: "green", where: "Neighbourhood loop" },
-    { id: "b2", title: "Deep work: Build the Startup", start: h(9), end: h(11), tone: "blue", where: "Focus mode", notes: "Focus on one lovable core flow before adding extras.", steps: [{ id: "s1", text: "Outline MVP user flow", done: true }, { id: "s2", text: "Review landing page copy", done: false }, { id: "s3", text: "Ship small update", done: false }, { id: "s4", text: "Share link with a friend", done: false }] },
-    { id: "b3", title: "Learn LLM study block", start: h(11, 30), end: h(12, 30), tone: "violet", where: "Desk · notes", notes: "Read one chapter on attention & prompt patterns.", steps: [{ id: "s1", text: "Finish token notes", done: true }, { id: "s2", text: "Run tiny local prompt test", done: false }] },
-    { id: "b4", title: "Lunch + break", start: h(13), end: h(14), tone: "coral", where: "Away from screens" },
-    { id: "b5", title: "Tasks + messages", start: h(14, 30), end: h(15, 15), tone: "sun" },
-    { id: "b6", title: "Startup build sprint", start: h(16), end: h(17, 30), tone: "sky", where: "Focus mode" },
-    { id: "b7", title: "Run 10k training", start: h(18, 30), end: h(19, 30), tone: "pink", where: "Park track" },
-    { id: "b8", title: "Read 10 pages + wind down", start: h(21), end: h(22), tone: "ink" },
-  ],
-  tasks: [
-    { id: "t1", title: "Build the Startup: core MVP screen", done: false, top: true, tag: "Startup", tone: "blue", mins: 90, notes: "Keep the first release calm and focused.", steps: [{ id: "s1", text: "Draft main layout", done: true }, { id: "s2", text: "Connect real state", done: false }, { id: "s3", text: "Quick smoke test", done: false }] },
-    { id: "t2", title: "Learn LLM: read attention notes", done: true, top: true, tag: "LLM", tone: "violet", mins: 25 },
-    { id: "t3", title: "Plan Saturday movie night", done: false, top: true, tag: "Life", tone: "coral", mins: 5 },
-    { id: "t4", title: "Log today's 10 pages read", done: false, top: false, tag: "Reading", tone: "pink", mins: 15 },
-    { id: "t5", title: "Charge headphones for run", done: false, top: false, tag: "Health", tone: "green", mins: 5 },
-    { id: "t6", title: "Write tomorrow's top focus task", done: false, top: false, tag: "Focus", tone: "sun", mins: 10 },
-    { id: "t7", title: "Refill bedside water carafe", done: true, top: false, tag: "Home", tone: "sky", mins: 5 },
-  ],
-  habits: [
-    { id: "h1", name: "Water", icon: "droplet", tone: "sky", goal: "8 glasses", week: [true, true, true, true, false, false, false], streak: 12 },
-    { id: "h2", name: "Read", icon: "book", tone: "violet", goal: "10 pages", week: [true, true, false, true, false, false, false], streak: 2 },
-    { id: "h3", name: "Walk", icon: "run", tone: "green", goal: "30 minutes", week: [true, false, true, true, false, false, false], streak: 3 },
-    { id: "h4", name: "Meditate", icon: "leaf", tone: "pink", goal: "10 minutes", week: [true, true, true, true, false, false, false], streak: 21 },
-    { id: "h5", name: "Journal", icon: "pen", tone: "sun", goal: "3 lines", week: [false, true, true, false, false, false, false], streak: 0 },
-    { id: "h6", name: "Sleep by 11", icon: "moon", tone: "ink", goal: "Lights out", week: [true, true, false, true, false, false, false], streak: 1 },
-  ],
-  notes: [
-    { id: "n1", text: "Keep the startup v1 calm and tiny before adding extras.", at: "08:12" },
-    { id: "n2", text: "Evening walk feels easier with shoes by the door.", at: "08:40" },
-    { id: "n3", text: "Review LLM RAG notes after reading 10 pages.", at: "09:05" },
-  ],
+  blocks: [],
+  tasks: [],
+  habits: [],
+  notes: [],
   mood: null,
-  focus: { done: 2, goal: 6, length: 25 },
+  focus: { done: 0, goal: 6, length: 25 },
 };
 
 const KEY = "planner_day_v1";
@@ -120,7 +93,9 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const s = JSON.parse(raw) as DayState;
-      if (s && s.v === 1) state = s;
+      if (s && s.v === 1) {
+        state = !s.name || s.name.toLowerCase() === "maya" ? { ...s, name: "Vinodhan" } : s;
+      }
     }
   } catch {
     /* keep the seed */
@@ -134,6 +109,7 @@ export function update(fn: (s: DayState) => DayState) {
   } catch {
     /* storage full or blocked: still works for this visit */
   }
+  scheduleSync(KEY, state);
   listeners.forEach((l) => l());
 }
 

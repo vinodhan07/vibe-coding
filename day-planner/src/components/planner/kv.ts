@@ -2,6 +2,27 @@
 
 import { useSyncExternalStore } from "react";
 
+const syncTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+/** Debounce-sync a store slice to /api/planner in the background; never throws. */
+export function scheduleSync(key: string, data: unknown, delayMs = 800) {
+  if (typeof window === "undefined" || typeof fetch === "undefined") return;
+  const existing = syncTimers.get(key);
+  if (existing) clearTimeout(existing);
+  const timer = setTimeout(() => {
+    syncTimers.delete(key);
+    fetch("/api/planner", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, data }),
+      keepalive: true,
+    }).catch(() => {
+      /* offline-first: ignore network/sync errors */
+    });
+  }, delayMs);
+  syncTimers.set(key, timer);
+}
+
 /**
  * A tiny localStorage-backed store. Every page keeps its own slice:
  *
@@ -33,6 +54,7 @@ export function createStore<T>(key: string, seed: T) {
     } catch {
       /* storage blocked: still works for this visit */
     }
+    scheduleSync(key, state);
     listeners.forEach((l) => l());
   };
 

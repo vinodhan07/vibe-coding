@@ -326,6 +326,8 @@ function BusyHours({ s, minutes }: { s: DayState; minutes: number }) {
   });
   const nowH = Math.floor(minutes / 60);
   const shown = hover != null ? data.find((d) => d.h === hover) : null;
+  const totalBusy = s.blocks.reduce((n, b) => n + Math.max(0, b.end - b.start), 0);
+  const totalFree = Math.max(0, DAY_LEN - totalBusy);
   return (
     <div className="mt-4 rounded-2xl border border-[var(--dl-line)] p-3.5">
       <div className="mb-2 flex items-center justify-between text-[11.5px]">
@@ -336,11 +338,13 @@ function BusyHours({ s, minutes }: { s: DayState; minutes: number }) {
               <span className="font-semibold text-[var(--dl-ink)]">{String(shown.h).padStart(2, "0")}:00</span> · {shown.used ? `${shown.used}m · ${shown.title}` : "free"}
             </>
           ) : (
-            "Hover a bar"
+            <span className="tabular-nums">
+              {durLabel(totalBusy)} busy · {durLabel(totalFree)} free
+            </span>
           )}
         </span>
       </div>
-      <div className="flex h-[76px] items-end gap-[3px]" onMouseLeave={() => setHover(null)}>
+      <div className="flex h-[76px] items-end gap-[2px] sm:gap-[3px]" onMouseLeave={() => setHover(null)}>
         {data.map((d, i) => {
           const isNow = d.h === nowH;
           const past = d.h < nowH;
@@ -357,7 +361,7 @@ function BusyHours({ s, minutes }: { s: DayState; minutes: number }) {
                 />
                 {isNow && <span className="absolute inset-0 rounded-md ring-2 ring-[var(--dl-coral)] ring-inset" />}
               </div>
-              <span className={`text-[9.5px] tabular-nums ${isNow ? "font-bold text-[var(--dl-coral)]" : "text-[var(--dl-ink-3)]"}`}>{d.h % 3 === 0 || isNow ? d.h : "·"}</span>
+              <span className={`text-[9px] tabular-nums sm:text-[9.5px] ${isNow ? "font-bold text-[var(--dl-coral)]" : "text-[var(--dl-ink-3)]"}`}>{d.h % 3 === 0 || isNow ? d.h : "·"}</span>
             </div>
           );
         })}
@@ -418,7 +422,7 @@ export function FocusCard({ s }: { s: DayState }) {
         {[25, 50].map((m) => {
           const on = s.focus.length === m;
           return (
-            <button key={m} role="radio" aria-checked={on} onClick={() => setLength(m)} className="relative h-8 rounded-full text-[12.5px] font-semibold" style={{ color: on ? "var(--dl-ink)" : "var(--dl-ink-3)" }}>
+            <button key={m} role="radio" aria-checked={on} onClick={() => setLength(m)} className="relative h-10 rounded-full text-[12.5px] font-semibold sm:h-8" style={{ color: on ? "var(--dl-ink)" : "var(--dl-ink-3)" }}>
               {on && <motion.span layoutId="dl-focus-len" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
               <span className="relative">{m} min {m === 25 ? "sprint" : "deep"}</span>
             </button>
@@ -507,7 +511,30 @@ function toggleHabit(h: Habit, day: number) {
 }
 
 export function HabitBoard({ s, day, half = false }: { s: DayState; day: number; half?: boolean }) {
+  const [name, setName] = useState("");
   const doneToday = s.habits.filter((h) => h.week[day]).length;
+  function addHabit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!name.trim()) return;
+    const icons: Habit["icon"][] = ["droplet", "book", "run", "leaf", "pen", "moon"];
+    const tones: Habit["tone"][] = ["sky", "violet", "green", "pink", "sun", "coral"];
+    update((st) => ({
+      ...st,
+      habits: [
+        ...st.habits,
+        {
+          id: uid(),
+          name: name.trim(),
+          icon: icons[st.habits.length % icons.length],
+          tone: tones[st.habits.length % tones.length],
+          goal: "Daily",
+          week: [false, false, false, false, false, false, false],
+          streak: 0,
+        },
+      ],
+    }));
+    setName("");
+  }
   return (
     <Panel>
       <PanelHead
@@ -517,6 +544,10 @@ export function HabitBoard({ s, day, half = false }: { s: DayState; day: number;
         sub={`${doneToday} of ${s.habits.length} done today · tap a habit to tick it`}
         right={<span className="text-[13px] font-semibold text-[var(--dl-ink)] tabular-nums">{doneToday}/{s.habits.length}</span>}
       />
+      <form onSubmit={addHabit} className="mb-3 flex gap-2">
+        <input className="dl-input h-9 flex-1" placeholder="Add a habit (e.g. Water, Read, Walk)…" value={name} onChange={(e) => setName(e.target.value)} />
+        <button className="dl-btn dl-btn-primary dl-btn-sm h-9 px-3.5" type="submit">Add</button>
+      </form>
       <motion.div variants={stagger.parent} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${half ? "" : "lg:grid-cols-3"}`}>
         {s.habits.map((h) => {
           const Icon = HABIT_ICON[h.icon];
@@ -617,7 +648,7 @@ function TaskRow({ t, rank }: { t: Task; rank?: number }) {
         </button>
         <div className="flex shrink-0 items-center">
           <button
-            className={`flex h-8 w-8 items-center justify-center rounded-full transition-opacity hover:bg-[var(--dl-surface-2)] ${t.top ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus:opacity-100"}`}
+            className={`flex h-9 w-9 items-center justify-center rounded-full transition-opacity hover:bg-[var(--dl-surface-2)] sm:h-8 sm:w-8 ${t.top ? "opacity-100" : "opacity-60 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"}`}
             onClick={() => patchTask(t.id, (x) => ({ ...x, top: !x.top }))}
             aria-label={t.top ? "Remove from top three" : "Make a top three"}
             title={t.top ? "Remove from top three" : "Make it a top three"}
@@ -625,14 +656,14 @@ function TaskRow({ t, rank }: { t: Task; rank?: number }) {
             <Star className="h-4 w-4" fill={t.top ? "#ffc53d" : "none"} color={t.top ? "#d48a00" : "var(--dl-ink-3)"} />
           </button>
           <button
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--dl-ink-3)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[var(--dl-coral-soft)] hover:text-[var(--dl-coral)] focus:opacity-100"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--dl-ink-3)] opacity-60 transition-opacity hover:bg-[var(--dl-coral-soft)] hover:text-[var(--dl-coral)] focus:opacity-100 sm:h-8 sm:w-8 sm:opacity-0 sm:group-hover:opacity-100"
             onClick={() => update((s) => ({ ...s, tasks: s.tasks.filter((x) => x.id !== t.id) }))}
             aria-label="Delete task"
           >
             <Trash2 className="h-4 w-4" />
           </button>
           <button
-            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--dl-ink-3)] hover:bg-[var(--dl-surface-2)]"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--dl-ink-3)] hover:bg-[var(--dl-surface-2)] sm:h-8 sm:w-8"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Collapse task" : "Expand task"}
             style={{ color: extra && !open ? "var(--dl-ink-2)" : undefined }}
@@ -672,8 +703,8 @@ function TaskRow({ t, rank }: { t: Task; rank?: number }) {
                   setStep("");
                 }}
               >
-                <input className="dl-input h-8 min-w-0 flex-1 bg-white text-[13px]" placeholder="Add a step…" value={step} onChange={(e) => setStep(e.target.value)} aria-label="New step" />
-                <button className="dl-btn dl-btn-ghost h-8 bg-white px-3 text-[12.5px]" disabled={!step.trim()}>
+                <input className="dl-input h-10 min-w-0 flex-1 bg-white text-[13px] sm:h-8" placeholder="Add a step…" value={step} onChange={(e) => setStep(e.target.value)} aria-label="New step" />
+                <button className="dl-btn dl-btn-ghost h-10 bg-white px-3 text-[12.5px] sm:h-8" disabled={!step.trim()}>
                   Add
                 </button>
               </form>
@@ -799,7 +830,7 @@ function MoodWeek({ today }: { today?: number }) {
   return (
     <div className="mt-auto pt-5">
       <Eyebrow>Last seven days</Eyebrow>
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {days.map(({ d, m }, i) => (
           <div key={i} className="flex flex-col items-center gap-1.5">
             <div className="relative flex h-[76px] w-full items-end overflow-hidden rounded-xl bg-[var(--dl-surface-2)]">
@@ -812,7 +843,7 @@ function MoodWeek({ today }: { today?: number }) {
                 transition={{ duration: 0.7, delay: 0.1 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
-            <span className={`text-[11px] font-semibold ${i === 6 ? "text-[var(--dl-primary)]" : "text-[var(--dl-ink-3)]"}`}>{i === 6 ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
+            <span className={`text-[10px] font-semibold sm:text-[11px] ${i === 6 ? "text-[var(--dl-primary)]" : "text-[var(--dl-ink-3)]"}`}>{i === 6 ? "Today" : d.toLocaleDateString("en-GB", { weekday: "short" })}</span>
           </div>
         ))}
       </div>
@@ -839,7 +870,7 @@ export function WeekCard({ s, day, date }: { s: DayState; day: number; date: Dat
         title="This week"
         sub={hover != null ? `${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][hover]} · ${hours[hover].toFixed(1)}h of focus` : `${total.toFixed(1)}h of focus · ${avg.toFixed(1)}h a day`}
       />
-      <div className="relative grid min-h-[150px] flex-1 grid-cols-7 gap-2" onMouseLeave={() => setHover(null)}>
+      <div className="relative grid min-h-[150px] flex-1 grid-cols-7 gap-1 sm:gap-2" onMouseLeave={() => setHover(null)}>
         <span className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[var(--dl-line-2)]" style={{ bottom: `calc(${(avg / max) * 100}% * (1 - 46 / 150) + 46px)` }} />
         {hours.map((v, i) => {
           const d = new Date(monday);
@@ -857,7 +888,7 @@ export function WeekCard({ s, day, date }: { s: DayState; day: number; date: Dat
                   style={{ background: today ? "#3451e8" : i < day ? (hover === i ? "#1d8fe1" : "#8cc8f5") : "var(--dl-line)" }}
                 />
               </div>
-              <span className={`text-[11px] font-semibold ${today ? "text-[var(--dl-primary)]" : "text-[var(--dl-ink-3)]"}`}>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}</span>
+              <span className={`text-[10px] font-semibold sm:text-[11px] ${today ? "text-[var(--dl-primary)]" : "text-[var(--dl-ink-3)]"}`}>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][i]}</span>
               <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11.5px] font-semibold ${today ? "bg-[var(--dl-primary)] text-white" : "text-[var(--dl-ink-2)]"}`}>{d.getDate()}</span>
             </div>
           );
