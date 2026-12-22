@@ -67,20 +67,15 @@ export const SEED: LibraryState = {
   pagesLog: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   heat: Array.from({ length: 84 }, () => 0),
   learn: {
-    name: "Spanish",
-    flag: "ES",
+    name: "Learning",
+    flag: "",
     lesson: 1,
     streak: 0,
     week: [false, false, false, false, false, false, false],
     doneToday: false,
     xp: 0,
     idx: 0,
-    cards: [
-      { q: "The library is open until nine.", a: "La biblioteca está abierta hasta las nueve.", hint: "abierta · hasta" },
-      { q: "I'm reading a book about rivers.", a: "Estoy leyendo un libro sobre ríos.", hint: "estoy leyendo" },
-      { q: "Can I borrow this one?", a: "¿Puedo tomar prestado este?", hint: "tomar prestado" },
-      { q: "We'll meet at the café at noon.", a: "Nos vemos en el café al mediodía.", hint: "al mediodía" },
-    ],
+    cards: [],
   },
 };
 

@@ -5,7 +5,6 @@
  * page out. `route()` only reads; `commit()` on its result writes.
  *
  *   "Call mum tomorrow at 6"   → Calendar event, family, tomorrow 18:00
- *   "Coffee $4.50"             → Money spend
  *   "Read 20 pages"            → Library reading log
  *   "Yoga every Monday at 7"   → Calendar, weekly, health
  *   "Book flights by Friday"   → Calendar task due Friday, trip
@@ -13,13 +12,12 @@
  */
 import { fmt, update as updateDay, uid, type Tone } from "./store";
 import { calendarStore, iso, type Kind } from "./data/calendar";
-import { CURRENCY, moneyStore, type Cat } from "./data/money";
 import { readPages } from "./data/library";
 import { healthStore } from "./data/health";
 import { plansStore } from "./data/plans";
 import { familyStore } from "./data/family";
 
-export type CaptureType = "auto" | "task" | "event" | "habit" | "expense" | "note" | "health" | "reading" | "goal" | "mood";
+export type CaptureType = "auto" | "task" | "event" | "habit" | "note" | "health" | "reading" | "goal" | "mood";
 
 export interface Plan {
   type: Exclude<CaptureType, "auto">;
@@ -39,13 +37,6 @@ const MOODS: [RegExp, number, string][] = [
   [/\b(okay|ok|fine|alright)\b/i, 3, "Okay"],
   [/\b(good|happy|nice)\b/i, 4, "Good"],
   [/\b(great|amazing|fantastic|brilliant|wonderful)\b/i, 5, "Great"],
-];
-const CATS: [RegExp, Cat][] = [
-  [/\b(coffee|lunch|dinner|breakfast|food|groceries|cafe|snack|pizza|tea)\b/i, "food"],
-  [/\b(taxi|uber|bus|train|fuel|petrol|parking|metro)\b/i, "transport"],
-  [/\b(cinema|movie|concert|game|drinks|bar)\b/i, "fun"],
-  [/\b(rent|ink|cleaning|repair|plant|home)\b/i, "home"],
-  [/\b(gym|pharmacy|doctor|dentist|vitamins|yoga)\b/i, "health"],
 ];
 const HEALTH = /\b(yoga|gym|run|running|workout|walk|swim|pilates|stretch|cycle|ride)\b/i;
 const TRIP = /\b(flights?|trip|hotel|pack|packing|passport|visa|train seats)\b/i;
@@ -149,28 +140,6 @@ export function route(raw: string, force: CaptureType = "auto", now = new Date()
       commit: () => {
         updateDay((s) => ({ ...s, mood: v }));
         return `Mood: ${word}`;
-      },
-    };
-  }
-
-  // ── Expense ────────────────────────────────────────────────────────
-  const amt = text.match(/(?:[$€£₹]\s*(\d+(?:[.,]\d{1,2})?))|(?:(\d+(?:[.,]\d{1,2})?)\s*(?:dollars|bucks|usd|eur|gbp|inr|rs))/i) ?? (/^(spent|spend|paid)\b/i.test(text) ? text.match(/(\d+(?:[.,]\d{1,2})?)/) : null);
-  if (force === "expense" || (auto && amt)) {
-    const amount = Number((amt?.[1] ?? amt?.[2] ?? text.match(/\d+(?:[.,]\d{1,2})?/)?.[0] ?? "0").replace(",", "."));
-    const label = tidy(text.replace(amt?.[0] ?? "", "").replace(/^(spent|spend|paid)\s*(on\s*)?/i, "").replace(/\b(on|for)$/i, "")) || "Spend";
-    const cat = CATS.find(([re]) => re.test(text))?.[1] ?? "shopping";
-    return {
-      type: "expense",
-      title: label,
-      page: "money",
-      dest: `Money · spent today`,
-      detail: `${CURRENCY}${amount.toFixed(2).replace(/\.00$/, "")} · ${cat}`,
-      tone: "sun",
-      commit: () => {
-        if (!amount) return "Add an amount, like “Coffee $4.50”";
-        const at = fmt(now.getHours() * 60 + now.getMinutes());
-        moneyStore.update((s) => ({ ...s, spends: [...s.spends, { id: uid(), label, amount, cat, at }] }));
-        return `${CURRENCY}${amount} logged in Money`;
       },
     };
   }

@@ -32,7 +32,7 @@ export default function LibraryView() {
   const book = bookById(ls, ls.currentId);
   const readCount = booksRead(ls);
   const pct = book ? Math.round((book.page / Math.max(1, book.pages)) * 100) : 0;
-  const coverUrl = book && hasCover(book.id) ? `https://smartduke.studio/demo/day-planner/covers/${book.id}.webp` : null;
+  const coverUrl = null;
 
   const goalPct = Math.min(1, readCount / Math.max(1, ls.goal));
   const r = 38;

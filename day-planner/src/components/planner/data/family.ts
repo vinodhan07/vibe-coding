@@ -7,8 +7,7 @@ import type { Tone } from "../store";
  * Family & home: people, whose-turn rota, birthdays, chore wheel, keep in
  * touch, plants and the shared lists. Edit SEED to change the demo family.
  *
- * Photos: drop square images in public/family/ and set `photo` below, e.g.
- * photo: "https://smartduke.studio/demo/day-planner/family/maya.webp". Without a photo each person gets a drawn avatar.
+ * Birthdays & wishes store.
  */
 
 export interface Person {

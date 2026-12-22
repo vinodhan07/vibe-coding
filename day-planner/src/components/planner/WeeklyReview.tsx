@@ -3,12 +3,11 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, Flame, Footprints, Moon, Sparkles, Star, Target, Timer, Wallet, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Flame, Footprints, Moon, Sparkles, Star, Target, Timer, X } from "lucide-react";
 import { TONE, update as updateDay, useDay } from "./store";
 import { CountUp, burst } from "./motion";
 import { journalStore, iso, MOOD_COLOR, MOOD_WORDS } from "./data/journal";
 import { healthStore } from "./data/health";
-import { MONTH_BASE, moneyStore, spentToday, CURRENCY } from "./data/money";
 import { goalPct, plansStore } from "./data/plans";
 import { reviewStore, weekNo, type Review } from "./data/review";
 
@@ -45,7 +44,6 @@ export default function WeeklyReview() {
   const day = useDay();
   const journal = journalStore.use() ?? journalStore.get();
   const health = healthStore.use() ?? healthStore.get();
-  const money = moneyStore.use() ?? moneyStore.get();
   const plans = plansStore.use() ?? plansStore.get();
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -86,14 +84,12 @@ export default function WeeklyReview() {
     const steps = health.steps.week.slice(0, dow + 1);
     const stepsAvg = Math.round(steps.reduce((a, b) => a + b, 0) / Math.max(1, steps.length));
     const sleepAvg = health.sleep.nights.reduce((a, b) => a + b, 0) / health.sleep.nights.length;
-    const perDay = Object.values(MONTH_BASE).reduce((a, b) => a + b, 0) / 30;
-    const spent = Math.round(perDay * dow + spentToday(money));
     const moods = keys.map((k) => journal.days[k]?.mood ?? null);
     const mm = moods.filter((x): x is number => x != null);
     const moodAvg = mm.length ? mm.reduce((a, b) => a + b, 0) / mm.length : 0;
     const grat = keys.flatMap((k) => journal.days[k]?.grat ?? []).filter((l) => l.trim());
-    return { tasksDone, tasksAll, focus, habitPct, stepsAvg, sleepAvg, spent, moods, moodAvg, grat: Array.from(new Set(grat)) };
-  }, [day, health, money, journal, dow, keys]);
+    return { tasksDone, tasksAll, focus, habitPct, stepsAvg, sleepAvg, moods, moodAvg, grat: Array.from(new Set(grat)) };
+  }, [day, health, journal, dow, keys]);
 
   if (typeof document === "undefined" || !day || !stats) return null;
   const last = reviewStore.get().reviews.at(-1);
@@ -129,7 +125,7 @@ export default function WeeklyReview() {
         { icon: Flame, tone: "coral" as const, k: "Habits kept", v: <><CountUp value={stats.habitPct} />%</>, sub: last ? `${stats.habitPct >= last.stats.habits ? "▲" : "▼"} vs ${last.stats.habits}% last week` : "of ticks" },
         { icon: Footprints, tone: "sky" as const, k: "Steps a day", v: <CountUp value={stats.stepsAvg} />, sub: `goal ${health.steps.goal.toLocaleString()}` },
         { icon: Moon, tone: "ink" as const, k: "Sleep", v: <><CountUp value={stats.sleepAvg} decimals={1} />h</>, sub: "average a night" },
-        { icon: Wallet, tone: "sun" as const, k: "Spent", v: <>{CURRENCY}<CountUp value={stats.spent} /></>, sub: "this week so far" },
+        { icon: Sparkles, tone: "sun" as const, k: "Mood", v: <>{stats.moodAvg ? stats.moodAvg.toFixed(1) : "—"} / 5</>, sub: "average this week" },
       ].map((x, i) => (
         <motion.div key={x.k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 * i }} className="rounded-2xl border p-4" style={{ borderColor: "var(--dl-line)" }}>
           <span className="flex h-8 w-8 items-center justify-center rounded-[10px]" style={{ background: TONE[x.tone].soft, color: TONE[x.tone].ink }}>

@@ -1,7 +1,6 @@
 "use client";
 
 import { registerStore } from "../kv";
-import { moneyStore } from "./money";
 import type { Tone } from "../store";
 
 /** Plans: the year's goals, upcoming trips and events, and the week board. */
@@ -65,12 +64,8 @@ export const SEED: PlansState = {
 
 export const plansStore = registerStore<PlansState>("planner_plans_v1", SEED);
 
-/** Progress 0..1. A savings goal reads its Money jar, so both pages always agree. */
-export const goalPct = (g: Goal) => {
-  const jar = g.jar ? moneyStore.get().jars.find((j) => j.id === g.jar) : undefined;
-  if (jar) return Math.min(1, jar.saved / Math.max(1, jar.goal));
-  return g.milestones.filter((x) => x.done).length / Math.max(1, g.milestones.length);
-};
+/** Progress 0..1 across a goal's milestones. */
+export const goalPct = (g: Goal) => g.milestones.filter((x) => x.done).length / Math.max(1, g.milestones.length);
 
 export function daysUntil(date: string, from = new Date()) {
   const d = new Date(date + "T00:00:00");

@@ -1,4 +1,4 @@
-const CACHE_NAME = "planner-shell-v1";
+const CACHE_NAME = "planner-shell-v2";
 const SHELL_ASSETS = [
   "/",
   "/manifest.webmanifest",
@@ -36,25 +36,27 @@ self.addEventListener("fetch", (event) => {
   // Never cache API requests
   if (url.pathname.startsWith("/api/")) return;
 
-  // Navigation requests: network-first, fallback to cached page or app shell
-  if (request.mode === "navigate") {
+  // Navigation and Next.js build chunks: always network-first to avoid stale module factories
+  if (request.mode === "navigate" || url.pathname.startsWith("/_next/")) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (response && response.ok && response.type === "basic") {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match("/")),
+          caches
+            .match(request)
+            .then((cached) => cached || (request.mode === "navigate" ? caches.match("/") : undefined)),
         ),
     );
     return;
   }
 
-  // Static assets: cache-first, fallback to network and cache
+  // Static assets (icons, manifest): cache-first, fallback to network and cache
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

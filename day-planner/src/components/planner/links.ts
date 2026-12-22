@@ -9,8 +9,7 @@
  *   pages read today (Library)→ ticks the Read habit
  *   workout done / step goal  → ticks the Move habit
  *   journal lines today       → ticks the Journal habit
- *   savings jar (Money)       → a goal's "Reach N%" milestones (Plans)
- *   meal plan (Health)        → the family grocery list (Family)
+ *   meal plan (Health)        → the grocery list
  *
  * Mood and focus sessions are already read straight from the day store by
  * Journal, so they need no syncing.
@@ -18,7 +17,6 @@
 import { getDay, update as updateDay, uid } from "./store";
 import { healthStore } from "./data/health";
 import { libraryStore } from "./data/library";
-import { moneyStore } from "./data/money";
 import { plansStore } from "./data/plans";
 import { journalStore } from "./data/journal";
 import { familyStore } from "./data/family";
@@ -53,23 +51,6 @@ function syncHabits() {
   }));
 }
 
-/** Percent saved in a jar, 0..100. */
-export function jarPct(jarId: string) {
-  const j = moneyStore.get().jars.find((x) => x.id === jarId);
-  return j ? Math.round((j.saved / Math.max(1, j.goal)) * 100) : 0;
-}
-
-function syncJarGoals() {
-  const goals = plansStore.get().goals;
-  const want = (g: (typeof goals)[number]) =>
-    g.milestones.map((m) => {
-      const n = Number(m.title.match(/Reach (\d+)%/)?.[1]);
-      return g.jar && n ? { ...m, done: jarPct(g.jar) >= n } : m;
-    });
-  if (!goals.some((g) => g.jar && want(g).some((m, i) => m.done !== g.milestones[i].done))) return;
-  plansStore.update((s) => ({ ...s, goals: s.goals.map((g) => (g.jar ? { ...g, milestones: want(g) } : g)) }));
-}
-
 function syncGroceries() {
   const h = healthStore.get();
   const items = Array.from(new Set(h.meals.filter((m) => m.on).flatMap((m) => m.items)));
@@ -98,12 +79,11 @@ export function startLinks() {
     busy = true;
     try {
       syncHabits();
-      syncJarGoals();
       syncGroceries();
     } finally {
       busy = false;
     }
   };
-  [healthStore, libraryStore, moneyStore, journalStore, plansStore, familyStore].forEach((s) => s.subscribe(run));
+  [healthStore, libraryStore, journalStore, plansStore, familyStore].forEach((s) => s.subscribe(run));
   run();
 }

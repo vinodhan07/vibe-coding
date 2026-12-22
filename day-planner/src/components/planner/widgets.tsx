@@ -67,7 +67,7 @@ export function QuickAdd() {
         <input
           id="dl-dump"
           className="h-10 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[var(--dl-ink-3)]"
-          placeholder="Add anything: a task, event, expense, note, pages read…"
+          placeholder="Add anything: a task, event, note, pages read…"
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label="Add anything"

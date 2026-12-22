@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, CheckSquare, HeartPulse, NotebookPen, Repeat, Smile, Sparkles, Target, Wallet, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, CheckSquare, HeartPulse, NotebookPen, Repeat, Smile, Sparkles, Target, X, type LucideIcon } from "lucide-react";
 import { TONE } from "./store";
 import { burst } from "./motion";
 import { EXAMPLES, route, type CaptureType } from "./capture";
 
-/** Open from anywhere: quickCapture.open() or quickCapture.open("Coffee $4") */
+/** Open from anywhere: quickCapture.open() or quickCapture.open("Read 20 pages") */
 let state = { open: false, text: "" };
 const subs = new Set<() => void>();
 const set = (s: typeof state) => {
@@ -25,7 +25,6 @@ const TYPES: { id: CaptureType; label: string; Icon: LucideIcon }[] = [
   { id: "task", label: "Task", Icon: CheckSquare },
   { id: "event", label: "Event", Icon: CalendarDays },
   { id: "habit", label: "Habit", Icon: Repeat },
-  { id: "expense", label: "Expense", Icon: Wallet },
   { id: "note", label: "Note", Icon: NotebookPen },
   { id: "health", label: "Health", Icon: HeartPulse },
   { id: "reading", label: "Reading", Icon: BookOpen },

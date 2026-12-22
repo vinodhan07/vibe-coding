@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users/{userId}/planner_state/{storeKey}
+// Document ID: storeKey (string, 1-128 chars, e.g., planner slice/store key)
+// Fields:
+//   - payload: map (required, max 2000 top-level keys) - JSON-serializable planner state
+//   - updatedAt: timestamp (optional, must be <= request.time + 1m) - last update timestamp
+//
+// Notes:
+//   - User ownership is enforced strictly via the {userId} path segment matching
+//     request.auth.uid. Parent users/{userId} documents are not required to exist
+//     so authenticated users can persist planner state directly without a separate
+//     profile bootstrap step.
+//   - No public or cross-user access is permitted.
+//   - updatedAt allows timestamps in the past (up to request.time + 1m) to support
+//     offline-first sync queues while blocking far-future timestamp spoofing.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path-scoped resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID hasn't been tampered with on create (if a uid field is used)
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update (if a uid field is used)
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist on the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that a storeKey document ID is non-empty and bounded
+    function isValidStoreKey(storeKey) {
+      return storeKey is string &&
+        storeKey.size() > 0 &&
+        storeKey.size() <= 128;
+    }
+
+    // Validate optional updatedAt timestamp (blocks non-timestamps and far-future values)
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) ||
+        (data[field] is timestamp &&
+         data[field] <= request.time + duration.value(1, 'm'));
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidPlannerState(data) {
+      return data is map &&
+        hasOnlyAllowedFields(['payload', 'updatedAt']) &&
+        hasRequiredFields(['payload']) &&
+        data.payload is map &&
+        data.payload.size() <= 2000 &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Per-user planner state slices: users/{userId}/planner_state/{storeKey}
+    match /users/{userId}/planner_state/{storeKey} {
+      // Owner-only read (covers both get and list queries scoped to the user's subcollection)
+      allow read: if isOwner(userId);
+
+      // Owner-only create with strict schema, type, and size validation
+      allow create: if isOwner(userId) &&
+        isValidStoreKey(storeKey) &&
+        uidUnchanged() &&
+        isValidPlannerState(request.resource.data);
+
+      // Owner-only update with full validator (prevents Update Bypass and schema pollution)
+      allow update: if isOwner(userId) &&
+        isValidStoreKey(storeKey) &&
+        uidNotModified() &&
+        isValidPlannerState(request.resource.data);
+
+      // Owner-only delete (supports clearing planner state)
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
+    // Explicitly deny all reads and writes to any other collection or document
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

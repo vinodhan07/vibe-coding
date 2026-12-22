@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  clearPlannerState,
   fetchPlannerState,
-  getOracleConfigStatus,
+  getFirebaseConfigStatus,
   upsertPlannerState,
-} from "@/lib/oracle";
+} from "@/lib/firebase";
 
 function resolveUserId(req: NextRequest, fallback?: unknown): string {
   if (typeof fallback === "string" && fallback.trim()) {
@@ -21,7 +22,7 @@ function resolveUserId(req: NextRequest, fallback?: unknown): string {
 }
 
 export async function GET(req: NextRequest) {
-  const status = getOracleConfigStatus();
+  const status = getFirebaseConfigStatus();
   if (!status.configured) {
     return NextResponse.json({
       ok: true,
@@ -50,7 +51,7 @@ export async function GET(req: NextRequest) {
       data: result.items,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Oracle fetch error";
+    const message = err instanceof Error ? err.message : "Firebase fetch error";
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const status = getOracleConfigStatus();
+  const status = getFirebaseConfigStatus();
   if (!status.configured) {
     return NextResponse.json({
       ok: true,
@@ -104,7 +105,31 @@ export async function POST(req: NextRequest) {
       configured: true,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Oracle upsert error";
+    const message = err instanceof Error ? err.message : "Firebase upsert error";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const status = getFirebaseConfigStatus();
+  if (!status.configured) {
+    return NextResponse.json({
+      ok: true,
+      mode: "local-only",
+      configured: false,
+    });
+  }
+
+  try {
+    const userId = resolveUserId(req);
+    await clearPlannerState(userId);
+    return NextResponse.json({
+      ok: true,
+      mode: "firebase",
+      configured: true,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Firebase delete error";
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

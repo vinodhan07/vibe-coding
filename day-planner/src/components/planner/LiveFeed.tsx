@@ -1,21 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Droplet, Footprints, HeartHandshake, Leaf, Sparkles, Wallet } from "lucide-react";
+import { Droplet, Footprints, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
- * Small "live" pop-ups so the dashboard feels connected to a real day:
- * synced steps, a family member ticking a chore, a water nudge. Purely
- * demo data; swap EVENTS for real sources.
+ * Gentle periodic nudges for the dashboard.
  */
 const EVENTS = [
-  { Icon: Footprints, tone: "#0e9f6e", title: "Steps synced", body: "+184 steps from your walk" },
-  { Icon: HeartHandshake, tone: "#e5486a", title: "Kiki ticked a chore", body: "Dishes done. One less for tonight." },
-  { Icon: Droplet, tone: "#1d8fe1", title: "Time for a glass", body: "Last one was 1h 40m ago" },
-  { Icon: Wallet, tone: "#f5a700", title: "Coffee logged", body: "$4.20 · $37.80 left today" },
-  { Icon: Leaf, tone: "#0e9f6e", title: "Fernanda is thirsty", body: "Water her before 6 pm" },
-  { Icon: Sparkles, tone: "#7c5cff", title: "Focus streak", body: "3 days in a row with 2+ sessions" },
+  { Icon: Footprints, tone: "#0e9f6e", title: "Take a short walk", body: "A few quiet minutes reset your focus." },
+  { Icon: Droplet, tone: "#1d8fe1", title: "Time for a glass", body: "Keep your water goal moving today." },
+  { Icon: Sparkles, tone: "#7c5cff", title: "One calm step", body: "Pick one small thing to finish next." },
 ];
 
 export default function LiveFeed() {

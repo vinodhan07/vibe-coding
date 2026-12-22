@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import { THEME_SCRIPT } from "@/components/planner/theme";
 import { PwaRegister } from "@/components/planner/PwaRegister";
 import "./globals.css";
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`dl ${sans.variable} ${serif.variable}`} suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <Script id="planner-theme" strategy="beforeInteractive">
+          {THEME_SCRIPT}
+        </Script>
         <PwaRegister />
         {children}
       </body>
