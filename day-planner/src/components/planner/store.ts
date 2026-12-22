@@ -153,14 +153,14 @@ export const fmt = (m: number) => {
 
 /** Tile gradients and ink colours, shared by every card. */
 export const TONE: Record<Tone, { bg: string; ink: string; soft: string }> = {
-  blue: { bg: "linear-gradient(150deg, #4f6bff 0%, #2f45d6 100%)", ink: "var(--dl-tone-blue)", soft: "var(--dl-soft-blue)" },
-  violet: { bg: "linear-gradient(150deg, #9a7dff 0%, #6a4ae8 100%)", ink: "var(--dl-tone-violet)", soft: "var(--dl-soft-violet)" },
-  coral: { bg: "linear-gradient(150deg, #ff8fa6 0%, #e5486a 100%)", ink: "var(--dl-tone-coral)", soft: "var(--dl-soft-coral)" },
-  green: { bg: "linear-gradient(150deg, #2fd39a 0%, #0e9f6e 100%)", ink: "var(--dl-tone-green)", soft: "var(--dl-soft-green)" },
-  sky: { bg: "linear-gradient(150deg, #5ec8ff 0%, #1d8fe1 100%)", ink: "var(--dl-tone-sky)", soft: "var(--dl-soft-sky)" },
-  sun: { bg: "linear-gradient(150deg, #ffd25e 0%, #f5a700 100%)", ink: "var(--dl-tone-sun)", soft: "var(--dl-soft-sun)" },
-  pink: { bg: "linear-gradient(150deg, #ff9ccf 0%, #e0559b 100%)", ink: "var(--dl-tone-pink)", soft: "var(--dl-soft-pink)" },
-  ink: { bg: "linear-gradient(150deg, #3a4370 0%, #0e1530 100%)", ink: "var(--dl-tone-ink)", soft: "var(--dl-soft-ink)" },
+  blue: { bg: "linear-gradient(150deg, #3c7061 0%, #2f5d50 100%)", ink: "var(--dl-tone-blue)", soft: "var(--dl-soft-blue)" },
+  violet: { bg: "linear-gradient(150deg, #5d8f7d 0%, #3d6b5c 100%)", ink: "var(--dl-tone-violet)", soft: "var(--dl-soft-violet)" },
+  coral: { bg: "linear-gradient(150deg, #eb8650 0%, #d96228 100%)", ink: "var(--dl-tone-coral)", soft: "var(--dl-soft-coral)" },
+  green: { bg: "linear-gradient(150deg, #438466 0%, #2d6a4f 100%)", ink: "var(--dl-tone-green)", soft: "var(--dl-soft-green)" },
+  sky: { bg: "linear-gradient(150deg, #569688 0%, #3d7a6e 100%)", ink: "var(--dl-tone-sky)", soft: "var(--dl-soft-sky)" },
+  sun: { bg: "linear-gradient(150deg, #eab154 0%, #d9822b 100%)", ink: "var(--dl-tone-sun)", soft: "var(--dl-soft-sun)" },
+  pink: { bg: "linear-gradient(150deg, #de8468 0%, #c96245 100%)", ink: "var(--dl-tone-pink)", soft: "var(--dl-soft-pink)" },
+  ink: { bg: "linear-gradient(150deg, #354137 0%, #1e241e 100%)", ink: "var(--dl-tone-ink)", soft: "var(--dl-soft-ink)" },
 };
 
 /**

@@ -4,8 +4,8 @@
   "description": "Your day on one calm screen.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f2f4fa",
-  "theme_color": "#3451e8",
+  "background_color": "#fbf8f3",
+  "theme_color": "#2f5d50",
   "icons": [
     {
       "src": "/icons/icon-192.png",

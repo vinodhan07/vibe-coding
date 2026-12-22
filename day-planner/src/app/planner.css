@@ -1,74 +1,74 @@
 /*
- * Move Planner design system. Bright and confident: cool white, deep navy
- * ink, ultramarine for actions, and a set of clear colours (emerald, coral,
- * sunflower, violet, sky) for the journey. No browns or beiges. Scoped under .dl.
+ * Planner Prime UI design system: warm Cream White canvas, deep Forest Charcoal
+ * ink, Terracotta Orange for primary actions, and soft darkish Forest Green for
+ * the navigation rail, completed states, and calm progress. Scoped under .dl.
  */
 
 .dl,
 .dl .dl-light {
-  --dl-bg: #f2f4fa;
-  --dl-surface: #ffffff;
-  --dl-surface-2: #f7f8fc;
-  --dl-ink: #0e1530;
-  --dl-ink-2: #4a5272;
-  --dl-ink-3: #8a91ab;
-  --dl-line: #e4e7f1;
-  --dl-rail: #0e1530;
-  --dl-rail-2: #1c2547;
-  --dl-primary: #3451e8;
-  --dl-primary-2: #2238c2;
-  --dl-primary-soft: #e8ecff;
-  --dl-ai: linear-gradient(135deg, #3451e8 0%, #7c5cff 60%, #c55cf5 100%);
-  --dl-coral: #e5486a;
-  --dl-coral-soft: #ffe8ee;
-  --dl-mint: #0e9f6e;
-  --dl-mint-soft: #e0f6ec;
-  --dl-amber: #d48a00;
-  --dl-amber-soft: #fff3d1;
-  --dl-sky: #1d8fe1;
-  --dl-sky-soft: #e3f1ff;
-  --dl-gold: #ffc53d;
-  --p-sky: #e3f0ff;
-  --p-peach: #ffe9ef;
-  --p-lavender: #eeeaff;
-  --p-sage: #ddf5ea;
-  --p-sand: #fff4d4;
-  --p-rose: #ffe6f0;
-  --p-mist: #edf1f8;
-  --dl-radius: 22px;
-  --dl-shadow: 0 1px 2px rgba(14, 21, 48, 0.04), 0 16px 36px -22px rgba(14, 21, 48, 0.22);
-  --dl-solid: #0e1530; /* navy pills that carry white text */
-  --dl-slate: #3a4370;
-  --dl-track: #eef0f6; /* empty part of a bar or ring */
-  --dl-line-2: #cfd5e6;
-  --dl-raised: #ffffff; /* the moving pill in a switch */
-  --dl-hover-line: #d9def0;
+  --dl-bg: #fbf8f3;
+  --dl-surface: #fffdf9;
+  --dl-surface-2: #f4efe6;
+  --dl-ink: #1e241e;
+  --dl-ink-2: #525c54;
+  --dl-ink-3: #7a857c;
+  --dl-line: #e8e1d5;
+  --dl-rail: #2f5d50;
+  --dl-rail-2: #244a40;
+  --dl-primary: #e06d32;
+  --dl-primary-2: #c95a22;
+  --dl-primary-soft: #fcebe1;
+  --dl-ai: linear-gradient(135deg, #e06d32 0%, #c95a22 52%, #2f5d50 100%);
+  --dl-coral: #d95d39;
+  --dl-coral-soft: #fbeae4;
+  --dl-mint: #2f5d50;
+  --dl-mint-soft: #e4efe9;
+  --dl-amber: #c97a16;
+  --dl-amber-soft: #f9efd8;
+  --dl-sky: #3d7a6e;
+  --dl-sky-soft: #e4f0ec;
+  --dl-gold: #e6a83a;
+  --p-sky: #e4f0ec;
+  --p-peach: #fcebe1;
+  --p-lavender: #edf2ed;
+  --p-sage: #e4efe9;
+  --p-sand: #f9efd8;
+  --p-rose: #fae8e2;
+  --p-mist: #f0ece4;
+  --dl-radius: 20px;
+  --dl-shadow: 0 1px 2px rgba(30, 36, 30, 0.05), 0 14px 32px -22px rgba(47, 93, 80, 0.22);
+  --dl-solid: #2f5d50; /* forest green pills that carry white text */
+  --dl-slate: #3f4d43;
+  --dl-track: #ebe4d8; /* empty part of a bar or ring */
+  --dl-line-2: #d6ccbc;
+  --dl-raised: #fffdf9; /* the moving pill in a switch */
+  --dl-hover-line: #d4c8b6;
   --dl-on-tone: #ffffff; /* text sitting on a bright tone */
-  --dl-thirsty: #fff6ee;
-  --dl-plate: #ffffff;
-  --dl-glow: rgba(255, 255, 255, 0.35);
-  --dl-veil: rgba(255, 255, 255, 0.5);
-  --dl-tile-track: rgba(255, 255, 255, 0.8);
-  --dl-dawn: #e2f0f8;
-  --dl-hill: #cfe8d4;
-  --dl-glass: #eef7ff;
-  --dl-step-low: #d7efe4;
-  --dl-tone-blue: #3451e8;
-  --dl-tone-violet: #7c5cff;
-  --dl-tone-coral: #e5486a;
-  --dl-tone-green: #0e9f6e;
-  --dl-tone-sky: #1d8fe1;
-  --dl-tone-sun: #d48a00;
-  --dl-tone-pink: #e0559b;
-  --dl-tone-ink: #0e1530;
-  --dl-soft-blue: #e8ecff;
-  --dl-soft-violet: #efeaff;
-  --dl-soft-coral: #ffe8ee;
-  --dl-soft-green: #e0f6ec;
-  --dl-soft-sky: #e3f1ff;
-  --dl-soft-sun: #fff3d1;
-  --dl-soft-pink: #ffe6f3;
-  --dl-soft-ink: #edf1f8;
+  --dl-thirsty: #fcf1e8;
+  --dl-plate: #fffdf9;
+  --dl-glow: rgba(255, 253, 249, 0.35);
+  --dl-veil: rgba(255, 253, 249, 0.5);
+  --dl-tile-track: rgba(255, 253, 249, 0.8);
+  --dl-dawn: #f5ede2;
+  --dl-hill: #d4e3da;
+  --dl-glass: #eef3ef;
+  --dl-step-low: #dceae2;
+  --dl-tone-blue: #2f5d50;
+  --dl-tone-violet: #4a7c6b;
+  --dl-tone-coral: #e06d32;
+  --dl-tone-green: #2d6a4f;
+  --dl-tone-sky: #3d7a6e;
+  --dl-tone-sun: #d9822b;
+  --dl-tone-pink: #c96245;
+  --dl-tone-ink: #1e241e;
+  --dl-soft-blue: #e4efe9;
+  --dl-soft-violet: #e7f0eb;
+  --dl-soft-coral: #fcebe1;
+  --dl-soft-green: #e0eee6;
+  --dl-soft-sky: #e4f0ec;
+  --dl-soft-sun: #f9efd8;
+  --dl-soft-pink: #fae8e2;
+  --dl-soft-ink: #efe9de;
 }
 
 .dl {
